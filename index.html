@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Aplikasi Komputer Matematika - Nadia Ardi Anisa</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-light: #e0f2fe;
+      --bg-page: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      padding: 36px 16px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+      padding: 36px;
+    }
+    .header-title { text-align: center; margin-bottom: 28px; }
+    .header-title h1 { margin: 0 0 6px 0; font-size: 26px; font-weight: 700; color: var(--text-main); }
+    .header-title p { margin: 0; color: var(--text-muted); font-size: 15px; }
+    .info-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 28px;
+      text-align: center;
+      gap: 16px;
+    }
+    .info-item span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+    .info-item strong { font-size: 16px; color: var(--text-main); }
+    .folder-section { margin-bottom: 32px; }
+    .section-title { font-size: 17px; font-weight: 700; margin: 0 0 14px 0; color: var(--text-main); }
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .folder-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+    .folder-card:hover {
+      border-color: var(--primary);
+      background-color: #f0f9ff;
+      transform: translateY(-2px);
+    }
+    .folder-icon {
+      font-size: 20px;
+      background: var(--primary-light);
+      color: var(--primary);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .folder-info strong { display: block; font-size: 14px; color: var(--text-main); }
+    .folder-info span { font-size: 12px; color: var(--text-muted); }
+    .table-wrapper { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      background-color: #f8fafc;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 14px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14.5px; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover { background-color: #f8fafc; }
+    .badge {
+      display: inline-block;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-pdf {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    .btn-pdf:hover { background-color: var(--primary-hover); }
+    .btn-folder {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .btn-folder:hover { background-color: #f1f5f9; border-color: #94a3b8; }
+    .footer { text-align: center; margin-top: 28px; font-size: 13px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-title">
+      <h1>Laporan Praktikum Euler Math Toolbox (EMT)</h1>
+      <p>Portofolio Tugas Akhir Aplikasi Komputer Matematika</p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-item">
+        <span>Nama Mahasiswa</span>
+        <strong>Nadia Ardi Anisa</strong>
+      </div>
+      <div class="info-item">
+        <span>NIM</span>
+        <strong>25030630008</strong>
+      </div>
+      <div class="info-item">
+        <span>Kelas / Prodi</span>
+        <strong>Matematika B</strong>
+      </div>
+    </div>
+
+    <div class="folder-section">
+      <h2 class="section-title">Akses Cepat Folder Repositori</h2>
+      <div class="folder-grid">
+        <a class="folder-card" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">
+          <div class="folder-icon">&#128193;</div>
+          <div class="folder-info">
+            <strong>File Notebook EMT</strong>
+            <span>Kumpulan file asli (.en)</span>
+          </div>
+        </a>
+        <a class="folder-card" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">
+          <div class="folder-icon">&#128193;</div>
+          <div class="folder-info">
+            <strong>Kode Sumber LaTeX</strong>
+            <span>Kumpulan kode (.tex) &amp; gambar</span>
+          </div>
+        </a>
+        <a class="folder-card" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Dokumen%20Laporan%20Akhir" target="_blank">
+          <div class="folder-icon">&#128193;</div>
+          <div class="folder-info">
+            <strong>Dokumen Laporan Akhir</strong>
+            <span>Arsip dokumen laporan</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <h2 class="section-title">Daftar Laporan Praktikum (Tugas 1 – 8)</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Tugas</th>
+            <th>Materi / Topik Praktikum</th>
+            <th>Tautan Berkas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge">Tugas 1</span></td>
+            <td>Pengenalan Aplikasi Matematika</td>
+            <td class="actions">
+              <a class="btn-pdf" href="./TUGAS%201%20PENGENALAN%20APLIKASI.pdf" target="_blank">Buka PDF</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="badge">Tugas 2</span></td>
+            <td>Pendahuluan dan Cara Kerja EMT (First Steps)</td>
+            <td class="actions">
+              <a class="btn-pdf" href="./TUGAS%202%20FIRST%20STEP.pdf" target="_blank">Buka PDF</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="badge">Tugas 3</span></td>
+            <td>Penggunaan Software EMT untuk Aljabar</td>
+            <td class="actions">
+              <a class="btn-pdf" href="./TUGAS%203%20ALJABAR.pdf" target="_blank">Buka PDF</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="badge">Tugas 4</span></td>
+            <td>Penggunaan Software EMT untuk Plot 2D</td>
+            <td class="actions">
+              <a class="btn-pdf" href="./TUGAS%204%20PLOT%202D.pdf" target="_blank">Buka PDF</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="badge">Tugas 5</span></td>
+            <td>Penggunaan Software EMT untuk Plot 3D</td>
+            <td class="actions">
+              <a class="btn-pdf" href="./TUGAS%205%20PLOT%203D.pdf" target="_blank">Buka PDF</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="badge">Tugas 6</span></td>
+            <td>Menggunakan EMT untuk Kalkulus</td>
+            <td class="actions">
+              <a class="btn-pdf" href="./TUGAS%206%20KALKULUS.pdf" target="_blank">Buka PDF</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="badge">Tugas 7</span></td>
+            <td>Menggunakan EMT untuk Geometri</td>
+            <td class="actions">
+              <a class="btn-pdf" href="./TUGAS%207%20GEOMETRI.pdf" target="_blank">Buka PDF</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="badge">Tugas 8</span></td>
+            <td>Menggunakan EMT untuk Statistika</td>
+            <td class="actions">
+              <a class="btn-pdf" href="./TUGAS%208%20STATISTIKA.pdf" target="_blank">Buka PDF</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
+              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      &copy; 2026 Nadia Ardi Anisa &bull; Euler Math Toolbox (EMT)
+    </div>
+  </div>
+</body>
+</html>
