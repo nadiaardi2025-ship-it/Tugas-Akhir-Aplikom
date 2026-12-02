@@ -24,7 +24,7 @@
       line-height: 1.5;
     }
     .container {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 16px;
@@ -59,7 +59,7 @@
     .section-title { font-size: 17px; font-weight: 700; margin: 0 0 14px 0; color: var(--text-main); }
     .folder-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
     }
     .folder-card {
@@ -130,9 +130,10 @@
       padding: 7px 14px;
       border-radius: 6px;
       transition: background 0.2s;
+      white-space: nowrap;
     }
     .btn-pdf:hover { background-color: var(--primary-hover); }
-    .btn-folder {
+    .btn-file {
       display: inline-block;
       background-color: #ffffff;
       color: #334155;
@@ -143,8 +144,9 @@
       padding: 6px 12px;
       border-radius: 6px;
       transition: all 0.2s;
+      white-space: nowrap;
     }
-    .btn-folder:hover { background-color: #f1f5f9; border-color: #94a3b8; }
+    .btn-file:hover { background-color: #f1f5f9; border-color: #94a3b8; }
     .footer { text-align: center; margin-top: 28px; font-size: 13px; color: #94a3b8; }
   </style>
 </head>
@@ -198,7 +200,7 @@
           <div class="folder-icon">&#128193;</div>
           <div class="folder-info">
             <strong>Dokumen Laporan Akhir</strong>
-            <span>Arsip dokumen laporan</span>
+            <span>Arsip seluruh dokumen PDF</span>
           </div>
         </a>
       </div>
@@ -227,78 +229,5 @@
             <td>Pendahuluan dan Cara Kerja EMT (First Steps)</td>
             <td class="actions">
               <a class="btn-pdf" href="./TUGAS%202%20FIRST%20STEP.pdf" target="_blank">Buka PDF</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Images/Image%20Firststep" target="_blank">Images</a>
-            </td>
-          </tr>
-          <tr>
-            <td><span class="badge">Tugas 3</span></td>
-            <td>Penggunaan Software EMT untuk Aljabar</td>
-            <td class="actions">
-              <a class="btn-pdf" href="./TUGAS%203%20ALJABAR.pdf" target="_blank">Buka PDF</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Images/Image%20Aljabar" target="_blank">Images</a>
-            </td>
-          </tr>
-          <tr>
-            <td><span class="badge">Tugas 4</span></td>
-            <td>Penggunaan Software EMT untuk Plot 2D</td>
-            <td class="actions">
-              <a class="btn-pdf" href="./TUGAS%204%20PLOT%202D.pdf" target="_blank">Buka PDF</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Images/Image%20Plot%202D" target="_blank">Images</a>
-            </td>
-          </tr>
-          <tr>
-            <td><span class="badge">Tugas 5</span></td>
-            <td>Penggunaan Software EMT untuk Plot 3D</td>
-            <td class="actions">
-              <a class="btn-pdf" href="./TUGAS%205%20PLOT%203D.pdf" target="_blank">Buka PDF</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Images/Image%20Plot%203D" target="_blank">Images</a>
-            </td>
-          </tr>
-          <tr>
-            <td><span class="badge">Tugas 6</span></td>
-            <td>Menggunakan EMT untuk Kalkulus</td>
-            <td class="actions">
-              <a class="btn-pdf" href="./TUGAS%206%20KALKULUS.pdf" target="_blank">Buka PDF</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Images/Image%20Kalkulus" target="_blank">Images</a>
-            </td>
-          </tr>
-          <tr>
-            <td><span class="badge">Tugas 7</span></td>
-            <td>Menggunakan EMT untuk Geometri</td>
-            <td class="actions">
-              <a class="btn-pdf" href="./TUGAS%207%20GEOMETRI.pdf" target="_blank">Buka PDF</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Images/Image%20Geometri" target="_blank">Images</a>
-            </td>
-          </tr>
-          <tr>
-            <td><span class="badge">Tugas 8</span></td>
-            <td>Menggunakan EMT untuk Statistika</td>
-            <td class="actions">
-              <a class="btn-pdf" href="./TUGAS%208%20STATISTIKA.pdf" target="_blank">Buka PDF</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/File%20Notebook%20EMT" target="_blank">Folder .en</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Kode%20Sumber%20Latex" target="_blank">Folder .tex</a>
-              <a class="btn-folder" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/tree/main/Images/Image%20Statistika" target="_blank">Images</a>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="footer">
-      &copy; 2026 Nadia Ardi Anisa &bull; Euler Math Toolbox (EMT)
-    </div>
-  </div>
-</body>
-</html>
+              <a class="btn-file" href="https://github.com/nadiaardi2025-ship-it/Tugas-Akhir-Aplikom/blob/main/File%20Notebook%20EMT/EMT00-FisrtSteps.en" target="_blank">File .en</a>
+              <a class="btn-file" href="
