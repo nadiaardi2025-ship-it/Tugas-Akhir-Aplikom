@@ -1,0 +1,464 @@
+
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{geometry,amsmath,amssymb,graphicx,xcolor,listings,booktabs,array,hyperref,enumitem}
+\geometry{left=3cm,right=3cm,top=3cm,bottom=3cm}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{4pt}
+\definecolor{kodebg}{RGB}{245,245,245}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{kodebg},frame=single,breaklines=true,columns=fullflexible,showstringspaces=false}
+\title{\textbf{Aljabar Menggunakan Euler Math Toolbox (EMT)}}
+\author{Nadia Ardi Anisa\\NIM: 25030630008}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Pendahuluan}
+Notebook \texttt{EMT4aljabar.en} membahas penggunaan Euler Math Toolbox (EMT) untuk mempelajari konsep aljabar dan operasi matematika. Materi di dalamnya mencakup baris perintah, sintaks dasar, bilangan real, string, nilai Boolean, format keluaran, ekspresi, matematika simbolik dengan Maxima, fungsi, penyelesaian persamaan dan pertidaksamaan, bahasa matriks, aljabar linear, serta penerapan persamaan pada masalah suku bunga.
+
+EMT menyediakan dua cara utama untuk melakukan perhitungan, yaitu perhitungan numerik melalui kernel Euler dan perhitungan simbolik dengan bantuan Maxima. Perintah simbolik umumnya diawali tanda \texttt{\&}, sedangkan keluaran dapat ditampilkan dalam bentuk matematika menggunakan LaTeX apabila fasilitas yang diperlukan tersedia.
+
+\section{Baris Perintah dan Sintaks Dasar}
+Perintah EMT ditulis pada baris perintah yang diawali tanda \texttt{>}. Beberapa perintah dapat ditulis dalam satu baris dan dipisahkan dengan koma atau titik koma. Titik koma mengakhiri perintah tanpa menampilkan hasil, sedangkan koma memungkinkan hasil ditampilkan.
+
+\subsection{Bilangan real}
+EMT dapat melakukan operasi aritmetika pada bilangan real, seperti penjumlahan, pengurangan, perkalian, pembagian, dan perpangkatan. Penulisan desimal menggunakan titik.
+
+\begin{lstlisting}
+2+3
+7-4
+5*6
+8/2
+2^5
+\end{lstlisting}
+Operasi tersebut berturut-turut menghasilkan 5, 3, 30, 4, dan 32. Penggunaan tanda kurung dapat membantu memperjelas urutan operasi.
+
+\subsection{String}
+String merupakan rangkaian karakter yang ditulis di antara tanda kutip. String dapat digabungkan menggunakan operator \texttt{|} atau \texttt{+}. Bilangan yang digabungkan dengan string akan diubah menjadi teks.
+
+\begin{lstlisting}
+"A string can contain anything."
+"The area of the circle with radius " + 2 + " cm is " + pi*4 + " cm^2."
+"Golden Ratio : " + print((1+sqrt(5))/2,5,0)
+\end{lstlisting}
+Contoh keluaran:
+\begin{lstlisting}
+A string can contain anything.
+The area of the circle with radius 2 cm is 12.5663706144 cm^2.
+Golden Ratio : 1.61803
+\end{lstlisting}
+
+Fungsi \texttt{print()} dapat mengubah bilangan menjadi string dan mengatur banyak digit atau tempat desimal yang ditampilkan. String khusus \texttt{none} tidak dicetak dan dapat digunakan sebagai nilai kosong.
+
+String yang berisi ekspresi dapat dievaluasi dengan menambahkan tanda kurung setelah string.
+\begin{lstlisting}
+"1234.5"()
+\end{lstlisting}
+Hasilnya adalah bilangan numerik 1234.5.
+
+Vektor string dibuat menggunakan tanda kurung siku. Vektor string kosong dapat dinyatakan dengan \texttt{[none]} dan beberapa vektor dapat digabungkan.
+\begin{lstlisting}
+v:=["affe","charlie","bravo"]
+w:=[none]; w|v|v
+\end{lstlisting}
+
+\subsection{String Unicode}
+String EMT dapat memuat karakter Unicode. Untuk membuat string Unicode digunakan awalan \texttt{u} dan entitas HTML, misalnya \texttt{u"\&alpha; = "}. Fungsi \texttt{strtochar()} mengubah string Unicode menjadi vektor kode karakter, sedangkan \texttt{chartoutf()} mengubah vektor tersebut kembali menjadi string UTF-8. Fungsi \texttt{utf()} menerjemahkan entitas di dalam suatu string menjadi karakter Unicode.
+
+\begin{lstlisting}
+v=strtochar(u"&Auml; is a German letter")
+v[1]=strtochar(u"&Uuml;")[1]; chartoutf(v)
+s="We have &alpha;=&beta;."; utf(s)
+\end{lstlisting}
+Catatan pada notebook menyebutkan bahwa tampilan karakter Unicode tertentu mungkin tidak terbaca dengan benar menggunakan pdfLaTeX.
+
+\subsection{Nilai Boolean}
+Nilai Boolean di Euler direpresentasikan dengan 1 untuk benar (\textit{true}) dan 0 untuk salah (\textit{false}). Bilangan maupun string dapat dibandingkan menggunakan operator perbandingan.
+
+\begin{lstlisting}
+2<1, "apel"<"banana"
+2<E && E<3
+(1:10)>5, nonzeros(%)
+\end{lstlisting}
+Operator \texttt{\&\&} menyatakan AND dan \texttt{||} menyatakan OR. Untuk vektor, perbandingan dilakukan terhadap setiap elemen. Fungsi \texttt{nonzeros()} mengambil elemen atau indeks yang tidak nol sesuai konteks penggunaannya.
+
+Contoh memilih bilangan prima dari vektor:
+\begin{lstlisting}
+N=2|3:2:99
+N[nonzeros(isprime(N))]
+\end{lstlisting}
+Perintah tersebut membentuk himpunan bilangan 2 dan bilangan ganjil dari 3 sampai 99, kemudian memilih anggota yang memenuhi kondisi prima.
+
+\section{Format Keluaran}
+Format keluaran default EMT menampilkan 12 digit, sedangkan bilangan disimpan secara internal menggunakan standar IEEE double dengan ketelitian sekitar 16 digit desimal. Format tampilan dapat diubah tanpa mengubah nilai internal.
+
+Beberapa perintah format yang digunakan adalah:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Perintah & Kegunaan\\
+\midrule
+\texttt{shortestformat} & Tampilan paling ringkas\\
+\texttt{shortformat} & Tampilan pendek\\
+\texttt{longformat} & Tampilan panjang\\
+\texttt{longestformat} & Menampilkan digit valid terpanjang\\
+\texttt{format(length,digits)} & Mengatur panjang dan jumlah digit\\
+\texttt{fracformat(length)} & Mengatur tampilan pecahan\\
+\texttt{defformat} & Mengembalikan format default\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Contoh:
+\begin{lstlisting}
+defformat; pi
+longest pi
+printhex(pi)
+format(12,5); 1/3, pi, sin(1)
+format(12); 1/3
+fraction 1+1/2+1/3+1/4
+\end{lstlisting}
+Nilai $\pi$ pada format default ditampilkan sebagai 3.14159265359, sedangkan \texttt{longest pi} menampilkan 3.141592653589793. Perintah \texttt{fraction} menampilkan hasil dalam bentuk pecahan, misalnya:
+\[
+1+\frac12+\frac13+\frac14=\frac{25}{12}.
+\]
+
+Karena bilangan disimpan dalam bentuk biner, bilangan desimal seperti 0.1 tidak selalu dapat direpresentasikan secara tepat. Akibatnya, operasi berulang dapat menghasilkan galat pembulatan yang sangat kecil. Pada format keluaran biasa, galat kecil tersebut dapat ditampilkan sebagai nol.
+
+\section{Ekspresi}
+String atau nama dapat digunakan untuk menyimpan ekspresi matematika yang kemudian dievaluasi oleh EMT. Ekspresi dievaluasi dengan menambahkan tanda kurung setelah nama ekspresi. Menurut konvensi notebook, ekspresi sering diberi nama \texttt{fx}, \texttt{fxy}, dan sejenisnya.
+
+\begin{lstlisting}
+r:=2; fx:="pi*r^2"; longest fx()
+fx:="a*sin(x)^2"; fx(5,a=-1)
+\end{lstlisting}
+Pada contoh pertama, ekspresi menghitung luas lingkaran untuk $r=2$. Parameter ekspresi dapat diberikan ketika dievaluasi. Variabel global juga dapat digunakan di dalam ekspresi.
+
+Notebook menekankan bahwa ekspresi menggunakan variabel global pada saat evaluasi. Jika nilai variabel lokal dengan nama sama ingin digunakan, nilainya perlu diberikan secara eksplisit sebagai parameter bernama.
+
+\begin{lstlisting}
+at:=4; function f(expr,x,at) := expr(x); ...
+f("at*x^2",3,5)
+at:=4; function f(expr,x,a) := expr(x,at=a); ...
+f("at*x^2",3,5)
+\end{lstlisting}
+Contoh tersebut memperlihatkan pentingnya menyatakan parameter yang ingin digunakan agar evaluasi ekspresi tidak keliru.
+
+Ekspresi dapat pula dibuat dengan parameter yang ditentukan sendiri menggunakan bentuk \texttt{"@(a,b) ..."}.
+\begin{lstlisting}
+"@(a,b) a^2+b^2", %(4,5)
+\end{lstlisting}
+Hasilnya adalah 41.
+
+\section{Matematika Simbolik dengan Maxima}
+EMT melakukan matematika simbolik dengan bantuan Maxima. Perintah simbolik diawali tanda \texttt{\&}. Maxima dapat menangani ekspresi aljabar secara eksak, termasuk bilangan besar, pengembangan, pemfaktoran, turunan, integral, dan penyelesaian persamaan.
+
+\subsection{Bilangan besar dan kombinasi}
+Notebook memberikan contoh perhitungan faktorial dan kombinasi:
+\begin{lstlisting}
+$&44!
+$&44!/(34!*10!)
+$binomial(44,10)
+$binomial(x,3)
+$&binomial(x,3) with x=10
+\end{lstlisting}
+Contoh kombinasi:
+\[
+\binom{44}{10}=\frac{44!}{34!\,10!}=2481256778.
+\]
+Bentuk umum:
+\[
+\binom{x}{3}=\frac{x!}{(x-3)!\,3!}
+=\frac{(x-2)(x-1)x}{6}.
+\]
+Dengan substitusi $x=10$, diperoleh $\binom{10}{3}=120$.
+
+\subsection{Pengembangan dan pemfaktoran}
+Perintah \texttt{expand()} digunakan untuk mengembangkan bentuk aljabar, sedangkan \texttt{factor()} digunakan untuk memfaktorkan.
+
+\begin{lstlisting}
+&expand((a+b)^2)
+&factor(x^2+5*x+6)
+\end{lstlisting}
+Hasil:
+\[
+(a+b)^2=a^2+2ab+b^2,
+\qquad
+x^2+5x+6=(x+2)(x+3).
+\]
+
+\subsection{Penyederhanaan pecahan}
+Perintah \texttt{ratsimp()} menyederhanakan ekspresi rasional.
+\begin{lstlisting}
+&(a^2-b^2)/(a+b), &ratsimp(%)
+\end{lstlisting}
+Hasil:
+\[
+\frac{a^2-b^2}{a+b}=a-b.
+\]
+
+\subsection{Faktorial dan faktorisasi prima}
+Notebook membandingkan perintah faktorisasi dalam kernel Euler dan Maxima.
+\begin{lstlisting}
+10!
+&10!
+factor(1000)
+:: factor(1000)
+::: factor(20!)
+\end{lstlisting}
+Faktorial 10 adalah $3628800$. Faktorisasi prima 1000 adalah:
+\[
+1000=2^3\cdot5^3.
+\]
+Tanda \texttt{::} menggunakan mode kompatibilitas Maxima, sedangkan \texttt{:::} menggunakan sintaks asli Maxima.
+
+\subsection{Identitas trigonometri}
+Perintah \texttt{trigexpand()} mengembangkan identitas jumlah sudut.
+\begin{lstlisting}
+::: trigexpand(cos(x+y));
+::: trigexpand(sin(x+y));
+\end{lstlisting}
+Hasil:
+\[
+\cos(x+y)=\cos x\cos y-\sin x\sin y,
+\]
+\[
+\sin(x+y)=\sin x\cos y+\cos x\sin y.
+\]
+Perintah \texttt{trigsimp()} digunakan untuk menyederhanakan ekspresi trigonometri.
+
+\subsection{Ekspresi simbolik, substitusi, turunan, dan integral}
+Ekspresi simbolik disimpan menggunakan operator \texttt{\&=}. Nilai variabel dapat disubstitusikan menggunakan \texttt{with}.
+\begin{lstlisting}
+p1 &= (x^3+1)/(x+1)
+&ratsimp(p1)
+&p1 with x=3
+\end{lstlisting}
+Penyederhanaannya adalah:
+\[
+\frac{x^3+1}{x+1}=x^2-x+1,
+\]
+dan untuk $x=3$ diperoleh nilai 7.
+
+Turunan dan integral simbolik dapat dihitung menggunakan \texttt{diff()} dan \texttt{integrate()}.
+\begin{lstlisting}
+&diff(p1,x)
+&integrate(p1,x)
+\end{lstlisting}
+Untuk bentuk sederhana $x^2-x+1$, integral tak tentunya adalah:
+\[
+\int(x^2-x+1)\,dx
+=\frac{x^3}{3}-\frac{x^2}{2}+x+C.
+\]
+
+\subsection{Menampilkan hasil dengan LaTeX}
+Tanda dolar sebelum perintah simbolik digunakan untuk menampilkan hasil dalam format LaTeX. Fitur ini memerlukan instalasi LaTeX pada komputer.
+\begin{lstlisting}
+$&(a+b)^2
+$&expand((a+b)^2)
+$&solve(a*x^2+b*x+c,x)
+\end{lstlisting}
+Ekspresi yang dihasilkan ditampilkan dalam bentuk matematika yang lebih mudah dibaca.
+
+\section{Fungsi}
+Fungsi dalam EMT didefinisikan menggunakan perintah \texttt{function}. Fungsi dapat berupa fungsi satu baris atau fungsi multibaris. Fungsi satu baris numerik dapat didefinisikan menggunakan operator \texttt{:=}.
+
+\begin{lstlisting}
+function f(x) := x*sqrt(x^2+1)
+f(2)
+f(0:0.1:1)
+\end{lstlisting}
+Untuk $x=2$, diperoleh:
+\[
+f(2)=2\sqrt{2^2+1}=2\sqrt5\approx4.472135955.
+\]
+Karena fungsi mengikuti bahasa matriks Euler, fungsi tersebut juga dapat dievaluasi untuk vektor masukan.
+
+Notebook juga membahas parameter default, komposisi fungsi, dan penggunaan fungsi untuk menyelesaikan persamaan. Ketika nama fungsi bawaan hendak ditimpa, EMT memerlukan kata kunci khusus \texttt{overwrite}; tindakan ini perlu dilakukan dengan hati-hati karena dapat memengaruhi fungsi lain.
+
+\section{Menyelesaikan Ekspresi, Persamaan, dan Pertidaksamaan}
+EMT menyediakan penyelesaian numerik dan simbolik. Penyelesaian simbolik dilakukan dengan Maxima, sedangkan penyelesaian numerik Euler umumnya memerlukan nilai awal.
+
+\subsection{Persamaan simbolik}
+Perintah \texttt{solve()} dari Maxima digunakan untuk menyelesaikan persamaan terhadap variabel tertentu.
+\begin{lstlisting}
+$&solve(x^2+x=4,x)
+\end{lstlisting}
+Hasilnya:
+\[
+x=\frac{-1-\sqrt{17}}{2}
+\quad\text{atau}\quad
+x=\frac{-1+\sqrt{17}}{2}.
+\]
+Solusi sistem persamaan dapat diperoleh dengan memasukkan vektor persamaan dan vektor variabel yang dicari.
+
+\subsection{Pertidaksamaan}
+Notebook menggunakan fungsi \texttt{fourier\_elim()} dari Maxima untuk menyelesaikan pertidaksamaan. Pustaka perlu dimuat terlebih dahulu.
+\begin{lstlisting}
+&load(fourier_elim)
+$&fourier_elim([x^2-1>0],[x])
+$&fourier_elim([x^2-1<0],[x])
+\end{lstlisting}
+Hasil:
+\[
+x^2-1>0 \iff x>1\ \text{atau}\ x<-1,
+\]
+\[
+x^2-1<0 \iff -1<x<1.
+\]
+Untuk sistem pertidaksamaan, beberapa kondisi dapat diberikan sekaligus. Hasilnya menyatakan himpunan nilai variabel yang memenuhi seluruh kondisi.
+
+\subsection{Latihan persamaan dan pertidaksamaan nilai mutlak}
+Notebook memuat latihan seperti:
+\[
+|3x+2|=1,\qquad |x-1|+3=6,
+\]
+serta pertidaksamaan:
+\[
+|3x|<1\iff -\frac13<x<\frac13.
+\]
+Untuk:
+\[
+|x|\geq 4.5,
+\]
+himpunan penyelesaiannya adalah:
+\[
+x\geq \frac92\quad\text{atau}\quad x\leq-\frac92.
+\]
+
+\section{Bahasa Matriks}
+Vektor dan matriks dimasukkan menggunakan tanda kurung siku. Elemen dalam satu baris dipisahkan dengan koma, sedangkan baris berbeda dipisahkan dengan titik koma. Perkalian matriks menggunakan operator titik.
+
+\begin{lstlisting}
+A=[1,2;3,4]
+b=[3;4]
+b'
+inv(A)
+A.b
+A.inv(A)
+\end{lstlisting}
+Matriks tersebut adalah:
+\[
+A=\begin{bmatrix}1&2\\3&4\end{bmatrix},
+\qquad
+b=\begin{bmatrix}3\\4\end{bmatrix}.
+\]
+Transpos vektor $b$ adalah $[3\quad4]$, sedangkan:
+\[
+A b=\begin{bmatrix}11\\25\end{bmatrix},
+\qquad
+A^{-1}A=I.
+\]
+
+\subsection{Operasi matriks}
+Untuk matriks:
+\[
+M_A=\begin{bmatrix}1&2\\4&3\end{bmatrix},
+\qquad
+M_B=\begin{bmatrix}-3&5\\2&-1\end{bmatrix},
+\]
+notebook menghitung:
+\begin{lstlisting}
+MA+MB
+2*MA
+MA.MB
+MB.MA
+\end{lstlisting}
+Hasilnya:
+\[
+M_A+M_B=\begin{bmatrix}-2&7\\6&2\end{bmatrix},
+\quad
+2M_A=\begin{bmatrix}2&4\\8&6\end{bmatrix},
+\]
+\[
+M_AM_B=\begin{bmatrix}1&3\\-6&17\end{bmatrix},
+\quad
+M_BM_A=\begin{bmatrix}17&9\\-2&1\end{bmatrix}.
+\]
+Contoh ini menunjukkan bahwa perkalian matriks pada umumnya tidak komutatif, sehingga $M_AM_B$ tidak sama dengan $M_BM_A$.
+
+\subsection{Perkalian elemen demi elemen dan perkalian matriks}
+Notebook membedakan operator titik \texttt{.} untuk perkalian matriks dan operator \texttt{*} untuk perkalian elemen yang seletak.
+\begin{lstlisting}
+A.A
+A^2
+power(A,3)
+A*A
+A/b
+A\b
+\end{lstlisting}
+Dengan demikian, \texttt{A*A} bukan perkalian matriks, melainkan perkalian setiap elemen yang bersesuaian. Sementara itu, \texttt{A.A} menyatakan perkalian matriks.
+
+\subsection{Vektorisasi dan operasi logika}
+Bahasa matriks Euler menerapkan banyak fungsi dan operator secara elemen demi elemen. Contohnya:
+\begin{lstlisting}
+sqrt(1:3)
+t=-1:0.1:1; s=t^3-t
+(1:10)<6
+sum((1:10)<6)
+\end{lstlisting}
+Perintah tersebut menghitung akar setiap elemen vektor, membentuk nilai fungsi $s=t^3-t$, serta menghitung banyak elemen yang memenuhi kondisi tertentu.
+
+Fungsi \texttt{nonzeros()} digunakan untuk memperoleh indeks elemen vektor yang memenuhi kondisi. Untuk matriks, notebook menggunakan \texttt{mnonzeros()}, \texttt{mset()}, dan \texttt{mget()} untuk memperoleh indeks, mengubah nilai, dan mengambil elemen pada posisi tertentu.
+
+\subsection{Membangun dan mengubah matriks}
+Notebook memperkenalkan beberapa fungsi pembentuk matriks, antara lain:
+\begin{itemize}
+  \item \texttt{zeros()} untuk membentuk matriks nol;
+  \item \texttt{ones()} untuk membentuk matriks berisi satu;
+  \item \texttt{random()} dan \texttt{normal()} untuk membangkitkan nilai acak;
+  \item \texttt{redim()} untuk mengubah susunan elemen menjadi ukuran matriks tertentu;
+  \item \texttt{dup()} dan \texttt{multdup()} untuk menduplikasi elemen;
+  \item \texttt{flipx()}, \texttt{flipy()}, \texttt{rotleft()}, dan \texttt{rotright()} untuk membalik atau memutar susunan;
+  \item \texttt{drop()} untuk menghapus elemen berdasarkan indeks;
+  \item \texttt{id()} untuk membentuk matriks identitas;
+  \item \texttt{setdiag()} dan \texttt{getdiag()} untuk mengatur atau mengambil elemen diagonal.
+\end{itemize}
+
+Contoh matriks identitas dan matriks tridiagonal:
+\begin{lstlisting}
+A=id(5)
+setdiag(A,-1,1:4)
+function tridiag(n,a,b,c) := setdiag(setdiag(b*id(n),1,c),-1,a);
+tridiag(5,1,2,3)
+\end{lstlisting}
+Matriks tridiagonal memiliki elemen pada diagonal utama dan dua diagonal di dekatnya.
+
+\subsection{Submatriks, pengurutan, dan pengacakan}
+Notebook melanjutkan pembahasan dengan pengambilan submatriks dan elemen matriks, serta pengurutan dan pengacakan data. Fungsi-fungsi tersebut membantu memilih bagian matriks, menyusun data, dan membuat contoh numerik. Perintah yang digunakan perlu dijalankan sesuai bentuk indeks dan ukuran matriks yang diberikan.
+
+\section{Aljabar Linear}
+Bahasa matriks EMT dapat digunakan untuk operasi aljabar linear, seperti transpos, invers, perkalian matriks, dan penyelesaian sistem persamaan linear. Contoh sistem persamaan linear tiga variabel pada notebook digunakan sebagai latihan penerapan operasi matriks dan penyelesaian sistem.
+
+Secara umum, sistem persamaan linear dapat dituliskan dalam bentuk:
+\[
+A\mathbf{x}=\mathbf{b}.
+\]
+Jika matriks $A$ memiliki invers, penyelesaiannya dapat dinyatakan:
+\[
+\mathbf{x}=A^{-1}\mathbf{b}.
+\]
+Dalam EMT, operator \texttt{\textbackslash} dapat digunakan untuk menyelesaikan sistem linear tanpa harus menghitung invers secara terpisah.
+
+\section{Matriks Simbolik dan Nilai Numerik}
+Notebook juga membahas matriks simbolik, yaitu matriks yang elemennya berupa ekspresi aljabar. Maxima dapat digunakan untuk melakukan operasi simbolik terhadap elemen-elemen tersebut. Jika diperlukan nilai numerik dari ekspresi simbolik, nilai variabel dapat disubstitusikan atau ekspresi dapat dievaluasi secara numerik.
+
+\section{Penerapan: Masalah Suku Bunga}
+Bagian penerapan pada notebook menggunakan persamaan untuk memodelkan masalah suku bunga. Masalah tersebut menghubungkan nilai awal, tingkat bunga, dan waktu untuk memperoleh nilai akhir atau menentukan salah satu parameter yang belum diketahui.
+
+Model pertumbuhan berbunga majemuk secara umum dapat ditulis:
+\[
+A=P(1+i)^n,
+\]
+dengan $P$ sebagai modal awal, $i$ sebagai tingkat bunga per periode, $n$ sebagai banyak periode, dan $A$ sebagai nilai akhir. Persamaan dapat diselesaikan terhadap variabel yang belum diketahui menggunakan fasilitas simbolik Maxima. Rumus ini menjelaskan konteks penerapan yang dibahas dalam bagian suku bunga; nilai dan skenario khusus mengikuti data pada soal di notebook.
+
+\section{Kesimpulan}
+Notebook \texttt{EMT4aljabar.en} memperkenalkan penggunaan EMT untuk berbagai operasi aljabar. Materinya dimulai dari sintaks dasar, bilangan real, string, nilai Boolean, dan format keluaran, kemudian berkembang ke penggunaan ekspresi dan fungsi.
+
+Integrasi EMT dengan Maxima memungkinkan perhitungan simbolik, seperti pengembangan dan pemfaktoran polinomial, penyederhanaan pecahan rasional, turunan, integral, serta penyelesaian persamaan dan pertidaksamaan. Bahasa matriks Euler juga menyediakan operasi vektor dan matriks, vektorisasi, pembentukan matriks, serta dasar aljabar linear. Melalui latihan-latihan pada notebook, pengguna dapat memahami bagaimana perintah EMT digunakan untuk menyelesaikan permasalahan aljabar secara numerik maupun simbolik.
+
+\end{document}

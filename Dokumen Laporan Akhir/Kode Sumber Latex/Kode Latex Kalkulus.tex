@@ -1,0 +1,558 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{geometry,amsmath,amssymb,graphicx,xcolor,listings,booktabs,array,hyperref,enumitem}
+\geometry{left=3cm,right=3cm,top=3cm,bottom=3cm}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{4pt}
+\definecolor{kodebg}{RGB}{245,245,245}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{kodebg},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  showstringspaces=false
+}
+\title{\textbf{Kalkulus Menggunakan Euler Math Toolbox (EMT)}}
+\author{Nadia Ardi Anisa\\NIM: 25030630008}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Pendahuluan}
+Notebook \texttt{EMT4Kalkulus} (terdiri atas bagian awal hingga sikloid serta bagian sikloid hingga akhir) membahas penggunaan Euler Math Toolbox (EMT) bersama sistem aljabar komputer Maxima untuk mempelajari dan menyelesaikan berbagai permasalahan dalam kalkulus. Materi yang dibahas mencakup:
+\begin{itemize}
+  \item Fungsi (fungsi aljabar, trigonometri, eksponensial, logaritma, komposisi fungsi, dan fungsi dua variabel),
+  \item Limit fungsi (limit dua sisi, limit sepihak, dan limit di tak hingga),
+  \item Turunan fungsi (definisi limit, pembuktian analitik, metode numerik \texttt{diff} dan \texttt{diffc}, serta turunan simbolik),
+  \item Integral tak tentu dan integral tentu (pendekatan jumlah Riemann serta metode kuadratur),
+  \item Aplikasi integral tentu (luas daerah antara dua kurva, panjang kurva Kartesius, parametrik, sikloid, serta kurvatur atau kelengkungan kurva),
+  \item Barisan dan deret (iterasi numerik dan simbolik, barisan rekursif, Spiral Theodorus, kekonvergenan, tabel fungsi, dan deret Taylor).
+\end{itemize}
+
+EMT menyediakan kemampuan perhitungan numerik melalui kernel Euler maupun perhitungan analitik (eksak) dengan bantuan Maxima. Perintah simbolik umumnya diawali tanda \texttt{\&}, sedangkan keluaran dalam format matematika LaTeX ditampilkan menggunakan awalan tanda dolar \texttt{\$}.
+
+\section{Mendefinisikan Fungsi}
+Secara matematis, fungsi memasangkan setiap elemen pada daerah asal (\textit{domain}) dengan tepat satu keluaran pada daerah hasil (\textit{range}). Pada komposisi fungsi $(f \circ g)(x) = f(g(x))$, fungsi $g$ dievaluasi terlebih dahulu kemudian hasilnya dimasukkan ke dalam fungsi $f$.
+
+\subsection{Format Pendefinisian Fungsi di EMT}
+Terdapat beberapa cara mendefinisikan fungsi pada EMT yang selalu diawali perintah \texttt{function}:
+\begin{center}
+\begin{tabular}{lp{7.5cm}}
+\toprule
+Format Perintah & Kegunaan\\
+\midrule
+\texttt{function f(x) := rumus} & Fungsi numerik satu baris\\
+\texttt{function f(x) \&= rumus} & Fungsi simbolik yang juga dapat dihitung secara numerik\\
+\texttt{function f(x) \&\&= rumus} & Fungsi simbolik murni (tidak dievaluasi langsung secara numerik)\\
+\texttt{function map f(x) ... endfunction} & Fungsi program multibaris yang mendukung input vektor\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+Contoh pendefinisian fungsi simbolik, evaluasi titik, dan penggambaran grafik:
+\begin{lstlisting}
+function f1(x) &= x^2-4*x+3
+f1(2), f1(0)
+plot2d("f1(x)",-1,5):
+
+function g1(x) &= sin(x)+cos(x)
+g1(0), g1(pi/2)
+\end{lstlisting}
+Fungsi $f_1(x) = x^2 - 4x + 3$ menghasilkan $f_1(2) = -1$ dan $f_1(0) = 3$, dengan grafik berupa parabola terbuka ke atas yang memotong sumbu-$x$ di $x=1$ dan $x=3$. Sementara itu, EMT menghitung fungsi trigonometri dalam satuan radian sehingga $g_1(0) = 1$ dan $g_1(\pi/2) = 1$.
+
+\subsection{Fungsi Numerik, Domain, dan Komposisi}
+Perhatikan fungsi numerik berikut:
+\[
+f(x) = 2x^2 + e^{\sin(x)}, \qquad g(x) = \frac{\sqrt{x^2-3x}}{x+1}.
+\]
+\begin{lstlisting}
+function f(x) := 2*x^2+exp(sin(x))
+f(0), f(1), f(pi)
+
+function g(x) := sqrt(x^2-3*x)/(x+1)
+g(3), g(0)
+g(1) // menghasilkan Floating point error karena akar bilangan negatif
+plot2d("sqrt(x^2-3*x)/(x+1)",-5,5):
+\end{lstlisting}
+Pada $x=1$, ekspresi $x^2 - 3x = -2$ berada di luar domain bilangan real untuk fungsi akar kuadrat sehingga EMT memunculkan pesan \textit{Floating point error}.
+
+Komposisi fungsi $h(x) = f(g(x))$ dan $u(x) = g(f(x))$ dapat didefinisikan dan digambarkan bersama dalam satu bidang koordinat:
+\begin{lstlisting}
+function h(x) := f(g(x))
+function u(x) := g(f(x))
+h(5), u(5)
+plot2d(["f","g","h","u"],3,5):
+f(0:10)
+fmap(0:10)
+\end{lstlisting}
+
+\subsection{Fungsi Sepotong-sepotong (\textit{Piecewise}) dan Fungsi Simbolik}
+Untuk fungsi bercabang seperti:
+\[
+f(x) = \begin{cases} x^3, & x > 0, \\ x^2, & x \le 0, \end{cases}
+\]
+digunakan pendefinisian fungsi program dengan kata kunci \texttt{map} agar fungsi dapat menerima vektor sebagai masukan:
+\begin{lstlisting}
+function map f(x) ...
+  if x>0 then return x^3
+  else return x^2
+  endif;
+endfunction
+f(1), f(-2), f(-5:5)
+aspect(1.5); plot2d("f(x)",-5,5):
+\end{lstlisting}
+
+Contoh komposisi pada fungsi simbolik menggunakan konstanta Euler \texttt{E}:
+\begin{lstlisting}
+function f(x) &= 2*E^x
+$f(a)
+f(E)
+$f(E), $float(%)
+function g(x) &= 3*x+1
+function h(x) &= f(g(x))
+plot2d("h(x)",-1,1):
+\end{lstlisting}
+
+\subsection{Latihan: Fungsi Satu Variabel dan Dua Variabel}
+Pada latihan bagian ini didefinisikan lima jenis fungsi satu variabel (polinomial, rasional, akar, eksponensial, dan trigonometri) beserta tiga fungsi dua variabel yang divisualisasikan menggunakan \texttt{plot3d()}:
+\begin{lstlisting}
+// Lima fungsi satu variabel berbeda tipe
+function p(x) := x^2+1
+function q(x) := 1/(x+2)
+function r(x) := sqrt(x+3)
+function s(x) := exp(x)
+function trig(x) := sin(x)
+x=-1:0.5:1
+p(x), q(x), r(x), s(x), trig(x)
+plot2d(["p","q","r","s","trig"],-1,1):
+
+// Tiga fungsi dua variabel
+function F(x,y) := x^2+y^2
+function G(x,y) := sin(x)*cos(y)
+function H(x,y) := exp(-(x^2+y^2))
+F(1,2), G(1,2), H(1,2)
+plot3d("F",-2,2,-2,2):
+plot3d("G",-2,2,-2,2):
+plot3d("H",-2,2,-2,2):
+\end{lstlisting}
+
+\section{Menghitung Limit}
+Limit menyatakan nilai yang didekati oleh $f(x)$ ketika $x$ mendekati suatu bilangan tertentu. Limit dua sisi ada apabila nilai limit kiri dan limit kanan sama.
+
+\subsection{Perintah Limit di EMT dan Maxima}
+Perintah \texttt{limit(ekspresi, variabel, titik)} digunakan untuk menghitung limit. Penambahan opsi \texttt{plus} atau \texttt{minus} menghitung limit kanan dan limit kiri, sedangkan \texttt{inf} dan \texttt{minf} menyatakan $+\infty$ dan $-\infty$. Perintah \texttt{\$showev('limit(...))} menampilkan bentuk limit beserta hasil evaluasinya secara lengkap.
+
+\begin{lstlisting}
+$showev('limit((x^2-4)/(x-2),x,2))
+$showev('limit(abs(x)/x,x,0,minus))
+$showev('limit(abs(x)/x,x,0,plus))
+$showev('limit(sqrt(x^2-3*x)/(x+1),x,inf))
+\end{lstlisting}
+Pada limit $\lim_{x \to 0} \frac{|x|}{x}$, limit kiri bernilai $-1$ dan limit kanan bernilai $1$, sehingga limit dua sisinya tidak ada.
+
+\subsection{Limit Fungsi Diskontinu dan Limit Khusus}
+Beberapa contoh limit fungsi dengan titik diskontinuitas yang dapat divisualisasikan dengan lingkaran berlubang (\texttt{style="ow"}):
+\begin{lstlisting}
+$limit((x^3-13*x^2+51*x-63)/(x^3-4*x^2-3*x+18),x,3)
+aspect(1.5); plot2d("(x^3-13*x^2+51*x-63)/(x^3-4*x^2-3*x+18)",0,4);
+plot2d(3,-4/5,>points,style="ow",>add):
+
+$limit(2*x*sin(x)/(1-cos(x)),x,0)
+plot2d("2*x*sin(x)/(1-cos(x))",-pi,pi);
+plot2d(0,4,>points,style="ow",>add):
+
+$limit(cot(7*h)/cot(5*h),h,0)
+$showev('limit(((x/8)^(1/3)-1)/(x-8),x,8))
+$showev('limit(sqrt(x^2+x)-x,x,inf))
+\end{lstlisting}
+Limit-limit di atas berturut-turut bernilai $-\frac{4}{5}$, $4$, $\frac{5}{7}$, $\frac{1}{24}$, dan $\frac{1}{2}$.
+
+Contoh limit trigonometri dasar, bilangan Euler $e$, dan bentuk tak tentu terbatas (\texttt{ind}):
+\begin{lstlisting}
+$showev('limit(sin(x)/x,x,0))
+$showev('limit((1-cos(x))/x,x,0))
+$showev('limit((1+1/x)^x,x,inf))
+$showev('limit((1+k/x)^x,x,inf))
+$showev('limit((1+x)^(1/x),x,0))
+$showev('limit((E^x-E^2)/(x-2),x,2))
+$showev('limit(sin(1/x),x,0))   // menghasilkan ind
+$showev('limit(sin(1/x),x,inf)) // menghasilkan 0
+\end{lstlisting}
+Hasilnya meliputi $\lim_{x \to 0} \frac{\sin x}{x} = 1$, $\lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^x = e$, $\lim_{x \to \infty} \left(1 + \frac{k}{x}\right)^x = e^k$, dan $\lim_{x \to 2} \frac{e^x - e^2}{x - 2} = e^2$.
+
+\subsection{Latihan: Eksplorasi Limit Lima Fungsi}
+\begin{lstlisting}
+function fa(x) := x^2+2*x+1           // Polinomial
+function fb(x) := (x^2-1)/(x-1)       // Rasional dengan lubang di x=1
+function fc(x) := sin(x)/x            // Trigonometri
+function fd(x) := (2*x+1)/(x-3)       // Rasional dengan asimtot tegak x=3
+function fe(x) := exp(-x)             // Eksponensial
+
+$showev('limit(x^2+2*x+1,x,2))
+$showev('limit((x^2-1)/(x-1),x,1))
+$showev('limit(sin(x)/x,x,0))
+$showev('limit((2*x+1)/(x-3),x,3,minus))
+$showev('limit((2*x+1)/(x-3),x,3,plus))
+$showev('limit(exp(-x),x,inf))
+\end{lstlisting}
+
+\section{Turunan Fungsi}
+Turunan pertama fungsi $f$ didefinisikan sebagai limit hasil bagi selisih:
+\[f'(x) = \lim_{h \to 0} \frac{f(x+h)-f(x)}{h}.\]
+Secara geometris, $f'(x)$ menyatakan kemiringan garis singgung kurva $y = f(x)$ di titik tersebut.
+
+\subsection{Menentukan Turunan Menggunakan Definisi Limit dan Pembuktian}
+Perhitungan turunan melalui definisi limit dalam EMT:
+\begin{lstlisting}
+$showev('limit(((x+h)^2-x^2)/h,h,0))
+$showev('limit(((x+h)^n-x^n)/h,h,0))$showev('limit((sin(x+h)-sin(x))/h,h,0))
+$showev('limit((log(x+h)-log(x))/h,h,0))$showev('limit((1/(x+h)-1/x)/h,h,0))
+$showev('limit((asin(x+h)-asin(x))/h,h,0))$showev('limit((tan(x+h)-tan(x))/h,h,0))
+\end{lstlisting}
+
+Ringkasan pembuktian analitik dari hasil-hasil limit di atas:
+\begin{enumerate}
+  \item \textbf{Fungsi Pangkat $f(x) = x^n$:} Melalui ekspansi Teorema Binomial,
+  \[(x+h)^n - x^n = nx^{n-1}h + \frac{n(n-1)}{2}x^{n-2}h^2 + \dots + h^n.\]
+  Setelah dibagi $h$ dan diambil limit $h \to 0$, semua suku yang masih memuat $h$ bernilai $0$, sehingga diperoleh $f'(x) = nx^{n-1}$.
+  \item \textbf{Fungsi Sinus $f(x) = \sin x$:} Menggunakan identitas $\sin(x+h) = \sin x \cos h + \cos x \sin h$,
+  \[f'(x) = \sin x \lim_{h \to 0}\frac{\cos h - 1}{h} + \cos x \lim_{h \to 0}\frac{\sin h}{h} = \sin x(0) + \cos x(1) = \cos x.\]
+  \item \textbf{Fungsi Logaritma Natural $f(x) = \ln x$:} Dengan sifat logaritma dan substitusi $u = h/x$,
+  \[f'(x) = \lim_{h \to 0}\frac{\ln(1 + h/x)}{h} = \frac{1}{x}\lim_{u \to 0}\frac{\ln(1+u)}{u} = \frac{1}{x}.\]
+  \item \textbf{Fungsi Eksponensial $f(x) = e^x$ dan $f(x) = x^x$:} Maxima memerlukan pemfaktoran untuk $e^x$serta asumsi \texttt{\&assume(x>0)} untuk$x^x$: \begin{lstlisting}
+  $showev('limit(factor((E^(x+h)-E^x)/h),h,0))
+function f(x) &= x^x
+&assume(x>0); $showev('limit((f(x+h)-f(x))/h,h,0))
+&forget(x>0)
+\end{lstlisting}
+  Dengan diferensiasi logaritmik pada $y = x^x \Rightarrow \ln y = x \ln x$, diperoleh $\frac{y'}{y} = \ln x + 1$, sehingga $f'(x) = x^x(\ln x + 1)$.
+\end{enumerate}
+
+\subsection{Perbandingan Metode Numerik (\texttt{diff} vs \texttt{diffc}) dan Simbolik}
+EMT menyediakan fungsi \texttt{diff()} dan \texttt{diffc()} untuk turunan numerik, serta perintah Maxima \texttt{diff(f(x),x)} untuk turunan simbolik:
+\begin{lstlisting}
+function f(x) &= sin(3*x^5+7)^2
+diff(f,3), diffc(f,3)
+$showev('diff(f(x),x))$% with x=3
+$float(%)
+\end{lstlisting}
+Perbedaan mendasar antara keduanya adalah:
+\begin{itemize}
+  \item \texttt{diff()} menggunakan pendekatan selisih maju (\textit{forward difference}): $f'(x) \approx \frac{f(x+h)-f(x)}{h}$.
+  \item \texttt{diffc()} menggunakan pendekatan selisih pusat (\textit{central difference}): $f'(x) \approx \frac{f(x+h)-f(x-h)}{2h}$, yang umumnya memberikan ketelitian lebih tinggi.
+\end{itemize}
+
+Turunan juga digunakan untuk mencari titik stasioner ($f'(x) = 0$) menggunakan fungsi \texttt{solve()}:
+\begin{lstlisting}
+function f(x) &= 5*cos(2*x)-2*x*sin(2*x)
+function df(x) &= diff(f(x),x)
+xp = solve("df(x)",1,2,0)
+df(xp), f(xp)
+plot2d(["f(x)","df(x)"],0,2*pi,color=[blue,red]):
+\end{lstlisting}
+
+\subsection{Latihan: Turunan Lima Jenis Fungsi}
+\begin{lstlisting}
+// 1. Polinomial: f1(x) = x^3 - 2x^2 + 3x - 1
+function f1(x) := x^3-2*x^2+3*x-1
+function df1(x) := 3*x^2-4*x+3
+diff("f1",2), $showev('diff(x^3-2*x^2+3*x-1,x))
+plot2d(["f1","df1"],-2,3):
+
+// 2. Rasional: f2(x) = 1/x
+function f2(x) := 1/x
+function df2(x) := -1/x^2
+diff("f2",2), $showev('diff(1/x,x))
+plot2d(["f2","df2"],0.2,4):
+
+// 3. Eksponen: f3(x) = exp(x)
+function f3(x) := exp(x)
+function df3(x) := exp(x)
+diff("f3",2), $showev('diff(E^x,x))
+
+// 4. Logaritma: f4(x) = log(x)
+function f4(x) := log(x)
+function df4(x) := 1/x
+diff("f4",2), $showev('diff(log(x),x))
+
+// 5. Trigonometri: f5(x) = sin(x)
+function f5(x) := sin(x)
+function df5(x) := cos(x)
+diff("f5",2), $showev('diff(sin(x),x))
+\end{lstlisting}
+
+\section{Integral}
+Jika $F'(x) = f(x)$, maka integral tak tentu ditulis $\int f(x)\,dx = F(x) + C$. Untuk integral tentu pada selang $[a,b]$, Teorema Dasar Kalkulus menyatakan:
+\[\int_a^b f(x)\,dx = F(b) - F(a).\]
+
+\subsection{Integral Tak Tentu dan Integral Tentu Simbolik}
+Perintah \texttt{integrate()} digunakan baik untuk integral simbolik di Maxima maupun integral numerik di EMT:
+\begin{lstlisting}
+$showev('integrate(3*x^2+4*x-1,x))
+$showev('integrate(2*x+1,x,0,2))$showev('integrate(1/(1+x),x))
+$showev('integrate(1/(1+x^2),x))$showev('integrate(1/sqrt(1-x^2),x))
+$showev('integrate(sin(x),x,0,pi))$showev('integrate(x^2*sqrt(2*x+1),x,0,2))
+$ratsimp(%)$showev('integrate(x*exp(-x),x,0,1))
+\end{lstlisting}
+
+\subsection{Fungsi Non-Elementer dan Pendekatan Jumlah Riemann}
+Fungsi seperti $f(x) = e^{-x^2}$ tidak memiliki antiturunan dalam bentuk fungsi elementer, sehingga Maxima menyatakannya dalam fungsi galat $\mathrm{erf}(x)$:
+\[\int e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}\mathrm{erf}(x), \qquad \mathrm{erf}(x) = \frac{2}{\sqrt{\pi}}\int_0^x e^{-t^2}\,dt.\]
+Nilai integral tentu pada batas berhingga dapat dihampiri menggunakan jumlah luas persegi panjang (jumlah Riemann) atau integrasi kuadratur numerik:
+\begin{lstlisting}
+function map f(x) &= E^(-x^2)
+$showev('integrate(f(x),x))
+
+x=0:0.1:pi-0.1;
+plot2d(x,f(x+0.1),>bar); plot2d("f(x)",0,pi,>add):
+0.1*sum(f(x+0.1))
+
+// Contoh fungsi lain tanpa antiturunan elementer:
+function f(x) &= sin(3*x^5+7)^2
+integrate(f,0,1)
+\end{lstlisting}
+
+\section{Aplikasi Integral Tentu}
+\subsection{Luas Daerah di Antara Dua Kurva}
+Luas daerah yang dibatasi oleh kurva atas $y = f(x)$ dan kurva bawah $y = g(x)$ pada interval $[a,b]$ adalah $L = \int_a^b (f(x) - g(x))\,dx$.
+\begin{lstlisting}
+plot2d("x^3-x",-0.1,1.1); plot2d("-x^2",>add); ...
+b=solve("x^3-x+x^2",0.5); x=linspace(0,b,200); xi=flipx(x); ...
+plot2d(x|xi,x^3-x|-xi^2,>filled,style="|",fillcolor=1,>add):
+
+a=solve("x^3-x+x^2",0), b=solve("x^3-x+x^2",1)
+integrate("(-x^2)-(x^3-x)",a,b)
+
+// Perbandingan dengan hasil eksak Maxima:
+a &= solve((-x^2)-(x^3-x),x); $a
+$showev('integrate(-x^2-x^3+x,x,0,(sqrt(5)-1)/2))$float(%)
+\end{lstlisting}
+Titik potong kedua kurva di kuadran pertama berada pada $x = \frac{\sqrt{5}-1}{2} \approx 0{,}618034$, dengan luas daerah sebesar $\frac{13 - 5^{3/2}}{24} \approx 0{,}075819$.
+
+\subsection{Panjang Kurva Kartesius, Polar, dan Parametrik}
+Untuk kurva $y = f(x)$ pada $[a,b]$, panjang busur diberikan oleh $S = \int_a^b \sqrt{1 + (f'(x))^2}\,dx$. Sedangkan untuk kurva parametrik $(x(t), y(t))$ pada $[t_0, t_1]$, berlaku:
+\[S = \int_{t_0}^{t_1} \sqrt{(x'(t))^2 + (y'(t))^2}\,dt.\]
+\begin{lstlisting}
+// Panjang parabola y = x^2 pada [-1, 1]
+$showev('integrate(sqrt(1+diff(x^2,x)^2),x,-1,1))$float(%)
+
+// Fungsi umum penghitung panjang kurva parametrik
+function panjangkurva(fx,fy,a,b) ...
+  ds=mxm("sqrt(diff(@fx,x)^2+diff(@fy,x)^2)");
+  return romberg(ds,a,b);
+endfunction
+
+panjangkurva("x","x^2",-1,1)
+panjangkurva("x*cos(x)","x*sin(x)",0,2*pi) // Spiral Archimedes
+\end{lstlisting}
+Panjang kurva parabola $y = x^2$ pada $[-1,1]$ adalah $\frac{\operatorname{asinh}(2) + 2\sqrt{5}}{2} \approx 2{,}957886$, sedangkan panjang satu putaran Spiral Archimedes adalah $21{,}256294$.
+
+\subsection{Sikloid dan Perbaikan Perintah Parametrik}
+Sikloid adalah lintasan sebuah titik pada keliling lingkaran berjari-jari $r$ yang menggelinding tanpa selip sepanjang garis lurus. Persamaan parametriknya adalah:
+\[x(t) = r(t - \sin t), \qquad y(t) = r(1 - \cos t), \qquad 0 \le t \le 2\pi.\]
+
+Pada kode awal notebook terdapat kekeliruan penulisan variabel karena ekspresi $x(t)$ disimpan ke simbol \texttt{x} lalu diturunkan terhadap \texttt{x} sendiri (\texttt{diff(ex,x)}), sehingga memicu galat \textit{Variable or function t not found}. Perbaikan perintah yang konsisten menggunakan parameter \texttt{t} adalah sebagai berikut:
+\begin{lstlisting}
+r=1;
+plot2d("r*(x-sin(x))","r*(1-cos(x))",xmin=0,xmax=2*pi,square=1):
+
+xx &= r*(t-sin(t));
+yy &= r*(1-cos(t));
+dx &= diff(xx,t);
+dy &= diff(yy,t);
+ds &= trigsimp(sqrt(dx^2+dy^2));
+
+// Panjang satu lengkungan sikloid secara simbolik dan numerik
+$integrate(2*r*sin(t/2),t,0,2*pi)
+integrate("2*sin(x/2)",0,2*pi)
+\end{lstlisting}
+Hasil integrasi menghasilkan panjang satu lengkungan sikloid sebesar $8r$ (untuk $r=1$ bernilai $8$), yang lebih besar daripada keliling lingkarannya sendiri ($2\pi r$).
+
+\subsection{Kurvatur (Kelengkungan) Kurva}
+Kelengkungan $\kappa$ mengukur seberapa cepat arah garis singgung berubah terhadap panjang busur, dan merupakan kebalikan dari jari-jari lingkaran oskulasi $R = 1/\kappa$. Rumus kurvatur berdasarkan representasi kurva adalah:
+\begin{enumerate}
+  \item \textbf{Parametrik terhadap panjang busur $s$:} $\kappa(s) = \Vert{}\gamma''(s)\Vert{} = \sqrt{x''(s)^2 + y''(s)^2}$.
+  \item \textbf{Parametrik umum $(x(t), y(t))$:}
+  \[\kappa(t) = \frac{\vert{}x'(t)y''(t) - x''(t)y'(t)\vert{}}{\left(x'(t)^2 + y'(t)^2\right)^{3/2}}.\]
+  \item \textbf{Koordinat Kutub $r = r(\theta)$:}
+  \[\kappa(\theta) = \frac{\vert{}r(\theta)^2 + 2r'(\theta)^2 - r(\theta)r''(\theta)\vert{}}{\left(r(\theta)^2 + r'(\theta)^2\right)^{3/2}}.\]
+  \item \textbf{Fungsi Eksplisit $y = f(x)$:} $\kappa(x) = \frac{\vert{}y''(x)\vert{}}{\left(1 + y'(x)^2\right)^{3/2}}$.
+  \item \textbf{Fungsi Implisit $F(x,y) = 0$:}
+  \[\kappa = \frac{\left\vert{}F_y^2 F_{xx} - 2F_x F_y F_{xy} + F_x^2 F_{yy}\right\vert{}}{\left(F_x^2 + F_y^2\right)^{3/2}}.\]
+\end{enumerate}
+
+Contoh perhitungan kurvatur lingkaran dan parabola beserta visualisasi lingkaran oskulasi di titik puncak parabola $y = x^2 + x + 1$:
+\begin{lstlisting}
+// Kurvatur lingkaran
+fx &= r*cos(s/r); fy &= r*sin(s/r);
+k &= trigsimp(sqrt(diff(fx,s,2)^2+diff(fy,s,2)^2)); $k
+
+// Kurvatur dan lingkaran oskulasi parabola y = x^2 + x + 1
+function f(x) &= x^2+x+1;
+function k(x) &= (diff(f(x),x,2))/(1+diff(f(x),x)^2)^(3/2); $'k(x)=k(x)
+plot2d(["f(x)", "k(x)"],-2,1, color=[blue,red]);
+plot2d("1/k(x)",-1.5,1,color=green,>add); ...
+plot2d("-1/2+1/k(-1/2)*cos(x)","5/4+1/k(-1/2)*sin(x)",xmin=0,xmax=2pi,>add,color=blue):
+\end{lstlisting}
+
+\subsection{Pelengkapan Latihan Integral, Volume Benda Putar, dan Kurvatur}
+Bagian ini merangkum penyelesaian lengkap latihan pada subbab aplikasi integral:
+
+\subsubsection{Integral Fungsi Elementer dan Non-Elementer}
+\begin{lstlisting}
+// A. Lima fungsi dengan antiturunan elementer
+function fA(x) := x^2+2*x;   &integrate(u^2+2*u,u), integrate("fA",0,2)
+function fB(x) := exp(x);    &integrate(exp(u),u), integrate("fB",0,1)
+function fC(x) := sin(x);    &integrate(sin(u),u), integrate("fC",0,pi)
+function fD(x) := 1/(1+x^2); &integrate(1/(1+u^2),u), integrate("fD",0,1)
+function fE(x) := sqrt(x);   &integrate(sqrt(u),u), integrate("fE",0,4)
+
+// B. Tiga fungsi tanpa antiturunan elementer (integrasi numerik)
+function gA(x) := exp(-x^2); integrate("gA",0,1)
+function gB(x) := sin(x^2);  integrate("gB",0,1)
+function gC(x) := sin(x)/x;  integrate("gC",0.1,pi)
+\end{lstlisting}
+
+\subsubsection{Luas Daerah dan Volume Benda Putar}
+Menghitung luas daerah di antara $y = 2x$ dan $y = x^2$ (hasil $= 4/3$) serta volume benda putar metode cakram untuk $y = x$ pada $[0,2]$ terhadap sumbu-$x$ ($V = \pi \int_0^2 x^2\,dx = \frac{8\pi}{3}$):
+\begin{lstlisting}
+// Luas antara y = 2x dan y = x^2
+&integrate(2*u-u^2,u,0,2)
+xa2=linspace(0,2,201); xb2=2:-0.01:0;
+plot2d([xa2,xb2],[2*xa2,xb2^2],>filled,style="/",fillcolor=red):
+
+// Volume benda putar y = x pada [0,2] dan visualisasi 3D
+&integrate(pi*u^2,u,0,2)
+plot3d("x","x*cos(y)","x*sin(y)",xmin=0,xmax=2,ymin=0,ymax=2*pi,scale=[2,2,2],n=80):
+\end{lstlisting}
+
+\subsubsection{Perbandingan Empat Representasi Kurvatur (Elips dan Astroid)}
+Pada elips $\frac{x^2}{4} + y^2 = 1$ di titik puncak $(0,1)$, keempat representasi menghasilkan $\kappa = \frac{1}{4}$ dan jari-jari oskulasi $R = 4$. Pada astroid $x^{2/3} + y^{2/3} = 1$ di titik $t = \pi/4$, keempat representasi menghasilkan $\kappa = \frac{2}{3}$ dan $R = \frac{3}{2}$.
+\begin{lstlisting}
+// Verifikasi 4 bentuk kurvatur elips di (0,1)
+yEl &= sqrt(1-x^2/4);
+kElCart &= abs(diff(yEl,x,2))/(1+diff(yEl,x)^2)^(3/2);
+&kElCart with [x=0]
+
+rEl &= 2/sqrt(cos(th)^2+4*sin(th)^2);
+kElPolar &= abs(rEl^2+2*diff(rEl,th)^2-rEl*diff(rEl,th,2))/(rEl^2+diff(rEl,th)^2)^(3/2);
+&kElPolar with [th=pi/2]
+
+xEl &= 2*cos(t); yElP &= sin(t);
+kElPar &= abs(diff(xEl,t)*diff(yElP,t,2)-diff(xEl,t,2)*diff(yElP,t))/(diff(xEl,t)^2+diff(yElP,t)^2)^(3/2);
+&kElPar with [t=pi/2]
+
+FEl &= x^2/4+y^2-1;
+FxEl &= diff(FEl,x); FyEl &= diff(FEl,y);
+FxxEl &= diff(FEl,x,2); FxyEl &= diff(diff(FEl,x),y); FyyEl &= diff(FEl,y,2);
+kElImp &= abs(FyEl^2*FxxEl-2*FxEl*FyEl*FxyEl+FxEl^2*FyyEl)/(FxEl^2+FyEl^2)^(3/2);
+&kElImp with [x=0,y=1]
+\end{lstlisting}
+
+\section{Barisan, Iterasi, dan Deret}
+Barisan adalah daftar bilangan yang terurut berdasarkan indeks $n$, sedangkan deret merupakan penjumlahan suku-suku barisan tersebut.
+
+\subsection{Pembentukan Barisan dan Iterasi}
+EMT menyediakan operator titik dua (\texttt{:}), fungsi \texttt{iterate()}, \texttt{sequence()}, serta operasi matriks untuk membentuk barisan:
+\begin{lstlisting}
+1:10
+1:2:30
+q=1.05; iterate("x*q",1000,n=10)'
+
+// Simulasi saldo tabungan berbunga 0.5%/bulan, pajak 20%, admin 10
+function saldo(x,r,a) := round((1+0.8*r)*x-a,2);
+iterate({{"saldo",0.005,10}},2500,n=6)
+
+// Barisan Fibonacci dan konvergensi ke rasio emas
+sequence("x[n-1]+x[n-2]",[1,1],15)
+$'(1+sqrt(5))/2=float((1+sqrt(5))/2)
+plot2d(sequence("x[n-1]+x[n-2]",[1,1],250)^(1/(1:250))):
+\end{lstlisting}
+
+\subsection{Spiral Theodorus}
+Spiral Theodorus dibentuk secara rekursif pada bidang kompleks melalui relasi:
+\[
+x_n = \left(1 + \frac{i}{\sqrt{n-1}}\right)x_{n-1}, \qquad x_1 = 1.
+\]
+\begin{lstlisting}
+function g(n) := 1+I/sqrt(n)
+x=sequence("g(n-1)*x[n-1]",1,17);
+plot2d(x,r=3.5); textbox(latex("Spiral\ Theodorus"),0.4):
+for i=1:cols(x); plot2d([0,x[i]],>add); end:
+\end{lstlisting}
+
+\subsection{Kekonvergenan Iterasi dan Metode Newton}
+Iterasi titik tetap $x_{n+1} = g(x_n)$ konvergen menuju akar persamaan $x = g(x)$ apabila $|g'(x)| < 1$ di sekitar titik tetap:
+\begin{lstlisting}
+iterate("cos(x)",1)
+function f(x) := (x+2/x)/2
+iterate("f",2,5)
+steffenson("sqrt(x)",2,10) // percepatan konvergensi Steffenson
+
+// Fraktal Newton untuk polinomial kompleks p(x) = x^3 - 1
+p &= x^3-1; newton &= x-p/diff(p,x);
+function iterasi(f$,x,n=10) ...
+  loop 1 to n; x=f$(x); end;
+  return x;
+endfunction
+r=1.5; x=linspace(-r,r,501); Z=x+I*x'; W=iterasi(newton,Z);
+z=&solve(p)()
+C=rgb(max(abs(W-z[1]),1),max(abs(W-z[2]),1),max(abs(W-z[3]),1));
+plot2d(none,-r,r,-r,r); plotrgb(C):
+\end{lstlisting}
+
+\subsection{Deret Tak Hingga, Tabel Fungsi, dan Deret Taylor}
+Maxima mengevaluasi jumlah deret simbolik menggunakan opsi \texttt{simpsum=true}, sedangkan perintah \texttt{taylor(f(x), x, a, n)} menghasilkan polinom Taylor berderajat $n$ di sekitar $x = a$:
+\[
+f(x) = \sum_{k=0}^\infty \frac{(x-a)^k f^{(k)}(a)}{k!}.
+\]
+\begin{lstlisting}
+mxmtable("diffat(x^x,x=1,n)","n",1,8,frac=1);
+$'sum(k, k, 1, n) = factor(ev(sum(k, k, 1, n),simpsum=true))
+$'sum(1/x^2, x, 1, inf) = ev(sum(1/x^2, x, 1, inf),simpsum=true)
+&assume(abs(x)<1); $'sum(a*x^k, k, 0, inf)=ev(sum(a*x^k, k, 0, inf),simpsum=true), &forget(abs(x)<1);
+
+// Deret Taylor / Maclaurin
+$'taylor(cos(x),x,0,4)
+$'e^x = taylor(exp(x),x,0,10)
+$'log(x) = taylor(log(x),x,1,10)
+\end{lstlisting}
+Deret $\sum_{x=1}^\infty \frac{1}{x^2}$ menghasilkan $\frac{\pi^2}{6}$, deret geometri tak hingga $\sum_{k=0}^\infty ax^k$ menghasilkan $\frac{a}{1-x}$ untuk $|x|<1$, dan hampiran Maclaurin $\cos x$ derajat 4 adalah $1 - \frac{x^2}{2} + \frac{x^4}{24}$.
+
+\subsection{Latihan Tambahan Barisan, Deret, dan Polinom Taylor}
+\begin{lstlisting}
+// Latihan 1: Panjang satu lengkungan sikloid r=2
+$integrate(4*sin(t/2),t,0,2*pi) // hasil: 16
+
+// Latihan 2: Kelengkungan lingkaran R=3
+R=3; kappa=1/R // hasil: 1/3
+
+// Latihan 3: 10 suku pertama dan jumlah barisan aritmetika a_n = 3 + 2(n-1)
+a=3; d=2; n=1:10; a+(n-1)*d
+$sum(3+2*(k-1),k,1,10) // hasil: 120
+
+// Latihan 4: Jumlah 5 suku pertama deret geometri S_5 = sum_{k=0}^4 3(1/2)^k
+$sum(3*(1/2)^k,k,0,4) // hasil: 93/16
+
+// Latihan 5 & 6: Iterasi titik tetap dan metode Newton untuk p(x) = x^2 - 2
+iterate("cos(x)",1,8)
+p &= x^2-2; newton &= x-p/diff(p,x);
+$ev(newton,x=1.5) // hasil: 1.416666666666667
+
+// Latihan 7: Polinom Taylor f(x) = e^x derajat 3 di sekitar x=0
+$taylor(exp(x),x,0,3) // hasil: 1 + x + x^2/2 + x^3/6
+\end{lstlisting}
+
+\section{Kesimpulan}
+Notebook \texttt{EMT4Kalkulus} mendemonstrasikan penerapan Euler Math Toolbox dan Maxima dalam menyelesaikan konsep-konsep fundamental hingga lanjutan pada kalkulus. Pendefinisian fungsi numerik, simbolik, maupun program memungkinkan eksplorasi perilaku grafik, perhitungan limit dua sisi maupun sepihak, serta penurunan rumus turunan baik melalui definisi limit maupun diferensiasi otomatis.
+
+Pada topik integral dan aplikasinya, EMT memadukan perhitungan eksak Maxima dengan metode kuadratur numerik untuk fungsi-fungsi non-elementer, penentuan luas daerah antara dua kurva, volume benda putar, panjang lintasan parametrik seperti sikloid, serta analisis kurvatur dari berbagai representasi persamaan kurva. Selain itu, fasilitas iterasi, barisan rekursif, deret tak hingga, dan polinom Taylor memberikan sarana komputasi yang utuh untuk memahami kekonvergenan dan hampiran fungsi dalam kalkulus.
+
+\end{document}
