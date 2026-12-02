@@ -1,0 +1,325 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{geometry,amsmath,amssymb,graphicx,xcolor,listings,booktabs,array,hyperref,enumitem,float}
+\geometry{left=3cm,right=3cm,top=3cm,bottom=3cm}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{4pt}
+
+% Lokasi folder gambar di Overleaf
+\graphicspath{{Image/}}
+
+\definecolor{kodebg}{RGB}{245,245,245}
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{kodebg},
+    frame=single,
+    breaklines=true,
+    columns=fullflexible,
+    showstringspaces=false
+}
+
+\title{\textbf{Menggambar Grafik 3D Menggunakan Euler Math Toolbox (EMT)}}
+\author{Nadia Ardi Anisa\\NIM: 25030630008}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Pendahuluan}
+Visualisasi tiga dimensi (3D) pada Euler Math Toolbox (EMT) digunakan untuk memetakan fungsi dua peubah $z = f(x,y)$ ke dalam ruang $\mathbb{R}^3$:
+\[
+G_f = \{(x,y,z) \in \mathbb{R}^3 : (x,y) \in D,\ z = f(x,y)\}.
+\]
+EMT menggunakan algoritma pengurutan permukaan dan proyeksi sentral dengan sistem koordinat kaidah tangan kanan ($z$ mengarah vertikal ke atas). Fungsi utama \texttt{plot3d()} mendukung penggambaran permukaan berbayang (\textit{shading}), garis kontur, awan titik, kurva dan permukaan parametrik, permukaan implisit, hingga rendering fotorealistik menggunakan Povray.
+
+\subsection{Modifikasi Talang Bergelombang Melengkung dan Spiral}
+Sebagai ilustrasi awal, ekspresi $z = x^2 + \sin(y)$ menghasilkan permukaan berbentuk talang parabola yang bergelombang lurus sepanjang sumbu-$y$.
+
+\begin{lstlisting}
+>aspect(1.5); plot3d("x^2+sin(y)",-5,5,0,6*pi):
+>plot3d("x^2+x*sin(y)",-5,5,0,6*pi):
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{EMT4Plot3D-id-lengkap-001.png}
+    \caption{Permukaan talang bergelombang lurus $z = x^2 + \sin(y)$.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{EMT4Plot3D-id-lengkap-002.png}
+    \caption{Permukaan talang dengan amplitudo riak sebanding terhadap $x$, yaitu $z = x^2 + x\sin(y)$.}
+\end{figure}
+
+Agar talang tersebut melengkung mendatar membentuk busur berjari-jari $R$, koordinat sepanjang talang dipetakan sebagai sudut putar $a$ dan koordinat melintang sebagai jari-jari $u$:
+\[
+X = (R+u)\cos a, \quad Y = (R+u)\sin a, \quad Z = u^2 + \sin 4a, \quad -2 \le u \le 2,\ 0 \le a \le \frac{3\pi}{2}.
+\]
+Sedangkan untuk membentuk papan luncur spiral yang naik secara kontinu, ditambahkan suku linear pada koordinat tinggi $Z = u^2 + 0{,}5\sin 4a + 0{,}6a$ pada interval $0 \le a \le 3\pi$.
+
+\begin{lstlisting}
+>R=6; u=linspace(-2,2,40); a=linspace(0,3pi/2,150)'; ...
+>X=(R+u)*cos(a); Y=(R+u)*sin(a); Z=u^2+sin(4*a); ...
+>plot3d(X,Y,Z,>hue,color=green,zoom=4):
+>a=linspace(0,3pi,250)'; ...
+>X=(R+u)*cos(a); Y=(R+u)*sin(a); Z=u^2+0.5*sin(4*a)+0.6*a; ...
+>plot3d(X,Y,Z,>hue,color=green,zoom=4):
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{EMT4Plot3D-id-lengkap-003.png}
+    \caption{Modifikasi talang bergelombang melengkung mendatar dengan jari-jari $R=6$.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{EMT4Plot3D-id-lengkap-004.png}
+    \caption{Modifikasi talang melengkung naik menyerupai papan luncur spiral ($0 \le a \le 3\pi$).}
+\end{figure}
+
+\section{Fungsi Dua Variabel, Sudut Pandang, dan Benda Putar}
+\subsection{Permukaan kuadrik dan pengaturan sudut pandang}
+Secara bawaan, \texttt{plot3d()} memplot permukaan pada domain $[-1,1]\times[-1,1]$ menggunakan grid $40\times 40$ persegi panjang. Arah pandang kamera diatur melalui parameter \texttt{distance} (jarak pandang), \texttt{zoom} (pembesaran), \texttt{angle} (sudut terhadap sumbu-$y$ negatif), dan \texttt{height} (ketinggian pandang).
+
+\begin{lstlisting}
+>plot3d("x^2+y^2"):
+>plot3d("exp(-(x^2+y^2)/5)",r=10,n=80,fscale=4,scale=1.2,frame=3,>user):
+>plot3d("x^4+y^2",a=0,b=1,c=-1,d=1,angle=-20°,height=20°, ...
+>  center=[0.4,0,0],zoom=5):
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{EMT4Plot3D-id-lengkap-005.png}
+    \caption{Paraboloid eliptik $z = x^2 + y^2$ pada domain bawaan $[-1,1]^2$.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{EMT4Plot3D-id-lengkap-007.png}
+    \caption{Permukaan lonceng Gaussian simetris $z = e^{-(x^2+y^2)/5}$ pada $r=10$.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{EMT4Plot3D-id-lengkap-009.png}
+    \caption{Pengaturan titik fokus kamera menggunakan \texttt{center=[0.4,0,0]} pada $z = x^4 + y^2$.}
+\end{figure}
+
+\subsection{Koordinat kutub dan permukaan benda putar}
+Plot kutub diaktifkan menggunakan flag \texttt{>polar}, sedangkan permukaan benda putar dibentuk dengan parameter \texttt{rotate=1} (memutar mengelilingi sumbu-$x$) atau \texttt{rotate=2} (mengelilingi sumbu-$z$). Secara kalkulus, volume benda putar kurva $y=f(x)$ pada $[a,b]$ terhadap sumbu-$x$ dirumuskan sebagai:
+\[
+V = \pi \int_a^b [f(x)]^2\,dx.
+\]
+
+\begin{lstlisting}
+>plot3d("1/(x^2+y^2+1)",r=5,>polar,fscale=2,>hue,n=100,zoom=4,>contour,color=blue):
+>plot3d("x^2+1",a=-1,b=1,rotate=true,grid=5):
+>plot3d("sqrt(25-x^2)",a=0,b=5,rotate=1):
+>integrate("pi*(25-x^2)",0,5)
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{EMT4Plot3D-id-lengkap-011.png}
+    \caption{Plot kutub permukaan $z = \frac{1}{x^2+y^2+1}$ dilengkapi garis kontur.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{EMT4Plot3D-id-lengkap-015.png}
+    \caption{Belahan bola berjari-jari $5$ hasil pemutaran $y = \sqrt{25-x^2}$ mengelilingi sumbu-$x$ ($V = \frac{250\pi}{3} \approx 261{,}80$).}
+\end{figure}
+
+\section{Plot Kontur dan Permukaan Implisit}
+\subsection{Garis tingkat, warna spektral, dan bidang kontur}
+Kurva tingkat $f(x,y) = k$ merupakan proyeksi irisan bidang datar $z=k$ ke bidang-$xy$, dengan vektor gradien $\nabla f = (f_x, f_y)$ selalu tegak lurus terhadap kurva tingkat. Penambahan \texttt{>spectral} memberikan gradasi warna ketinggian, sedangkan \texttt{>cp} menampilkan bidang proyeksi kontur di bawah permukaan.
+
+\begin{lstlisting}
+>plot3d("exp(-x^2-y^2)",r=2,n=100,level="thin",>contour,>spectral,fscale=1,scale=1.1,angle=45°,height=20°):
+>plot3d("x^2+y^4",>cp,cpcolor=green,cpdelta=0.2):
+>figure(2,2); expr="y^3-x^2"; ...
+>figure(1); plot3d(expr,<frame,>cp,cpcolor=spectral); ...
+>figure(2); plot3d(expr,<frame,>spectral,grid=10,cp=2); ...
+>figure(3); plot3d(expr,<frame,>contour,color=gray,nc=5,cp=3,cpcolor=greenred); ...
+>figure(4); plot3d(expr,<frame,>hue,grid=10,>transparent,>cp,cpcolor=gray); ...
+>figure(0):
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{EMT4Plot3D-id-lengkap-018.png}
+    \caption{Plot spektral $z = e^{-x^2-y^2}$ dengan kurva tingkat lingkaran konsentris.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{EMT4Plot3D-id-lengkap-024.png}
+    \caption{Permukaan $z = x^2 + y^4$ dengan bidang proyeksi kontur (\texttt{>cp}) di bagian dasar.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.68\textwidth]{EMT4Plot3D-id-lengkap-025.png}
+    \caption{Empat variasi gaya tampilan kontur, transparansi, dan bayangan pada $z = y^3 - x^2$.}
+\end{figure}
+
+\subsection{Permukaan implisit 3D}
+Himpunan solusi $F(x,y,z) = 0$ digambar menggunakan parameter \texttt{implicit} (nilai $1$ untuk irisan sejajar bidang-$yz$, $2$ untuk bidang-$xz$, dan $4$ untuk bidang-$xy$).
+
+\begin{lstlisting}
+>plot3d("x^2+y^3+z*y-1",r=5,implicit=3):
+>plot3d("x^2+y^2+4*x*z+z^3",>implicit,r=2,zoom=2.5):
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{EMT4Plot3D-id-lengkap-031.png}
+    \caption{Irisan permukaan implisit $x^2 + y^3 + zy - 1 = 0$ dengan \texttt{implicit=3}.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{EMT4Plot3D-id-lengkap-033.png}
+    \caption{Dua lembar permukaan implisit $x^2 + y^2 + 4xz + z^3 = 0$.}
+\end{figure}
+
+\section{Data 3D, Kurva Parametrik, Statistik, dan Benda Putar Hati}
+\subsection{Permukaan parametrik dan kurva ruang}
+Permukaan parametrik $\mathbf{r}(u,v) = (x(u,v), y(u,v), z(u,v))$ dibangun dari kombinasi vektor baris dan vektor kolom. Luas permukaannya diberikan oleh $A = \iint |\mathbf{r}_u \times \mathbf{r}_v|\,du\,dv$, sedangkan panjang busur kurva ruang $\mathbf{r}(t)$ dihitung melalui $L = \int_{t_0}^{t_1} |\mathbf{r}'(t)|\,dt$.
+
+\begin{lstlisting}
+>t=linspace(0,2pi,180); s=linspace(-pi/2,pi/2,90)'; ...
+>x=cos(s)*cos(t); y=cos(s)*sin(t); z=sin(s); ...
+>plot3d(x,y,z,>hue,color=blue,<frame,grid=[10,20], ...
+>values=s,contourcolor=red,level=[90°-24°;90°-22°],scale=1.4,height=50°):
+>t=linspace(0,4pi,1000); plot3d(cos(t),sin(t),t/2pi,>wire,linewidth=3,wirecolor=blue):
+>u=linspace(-1,1,10); v=linspace(0,2*pi,50)'; ...
+>X=(3+u*cos(v/2))*cos(v); Y=(3+u*cos(v/2))*sin(v); Z=u*sin(v/2); ...
+>plot3d(X,Y,Z,>anaglyph,<frame,>wire,scale=2.3):
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{EMT4Plot3D-id-lengkap-034.png}
+    \caption{Parameterisasi bola satuan dengan penanda pita lintang kutub berwarna merah ($A = 4\pi$).}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{EMT4Plot3D-id-lengkap-040.png}
+    \caption{Kurva heliks $\mathbf{r}(t) = (\cos t, \sin t, \frac{t}{2\pi})$ dengan panjang busur $L = \sqrt{16\pi^2 + 4} \approx 12{,}725$.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{EMT4Plot3D-id-lengkap-044.png}
+    \caption{Pita M\"obius satu sisi dalam mode kawat anaglif.}
+\end{figure}
+
+\subsection{Plot statistik 3D dan permukaan hati}
+Data matriks dua dimensi dapat divisualisasikan sebagai diagram batang 3D (\texttt{bar=true} atau \texttt{columnsplot3d()}). Sementara itu, kurva implisit hati $(x^2+y^2-1)^3 - x^2y^3 = 0$ dapat diubah ke koordinat kutub dan diputar menjadi permukaan 3D.
+
+\begin{lstlisting}
+>Z=intrandom(5,100,6); v=zeros(5,6); ...
+>loop 1 to 5; v[#]=getmultiplicities(1:6,Z[#]); end; ...
+>columnsplot3d(v',scols=1:5,ccols=[1:5]):
+>ekspresi &= (x^2+y^2-1)^3-x^2*y^3;
+>function fr(r,a) &= ekspresi with [x=r*cos(a),y=r*sin(a)] | trigreduce;
+>function map f(a) := bisect("fr",0,2;a); ...
+>t=linspace(-pi/2,pi/2,100); r=f(t); s=linspace(pi,2pi,100)'; ...
+>plot3d(r*cos(t)*sin(s),r*cos(t)*cos(s),r*sin(t),>hue,<frame,color=red,zoom=4,amb=0,max=0.7,grid=12,height=50°):
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{EMT4Plot3D-id-lengkap-049.png}
+    \caption{Histogram batang 3D frekuensi kemunculan mata dadu pada $5$ percobaan.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{EMT4Plot3D-id-lengkap-053.png}
+    \caption{Permukaan benda putar hati hasil penyelesaian numerik \texttt{bisect()} pada koordinat kutub.}
+\end{figure}
+
+\section{Plot Khusus, Bidang Singgung, dan Povray}
+\subsection{Bidang singgung dan bidang kontur manual}
+Untuk permukaan terdiferensial $z = f(x,y)$, bidang singgung di titik $(a,b,f(a,b))$ dinyatakan oleh:
+\[
+z = f(a,b) + f_x(a,b)(x-a) + f_y(a,b)(y-b).
+\]
+Melalui \texttt{framedplot()}, beberapa lapisan grafik dapat digabungkan dalam satu bingkai koordinat terpadu.
+
+\begin{lstlisting}
+>function tpplot ...
+$  x=-1:0.02:1; y=x';
+$  plot3d(x,y,(x^2+y^2)/2,<scale,<frame,>hue,>contour);
+$  h=holding(1);
+$  plot3d(x,y,(x+y)/2-0.25,<scale,<frame,>hue,hues=0.5,color=orange);
+$  holding(h);
+$endfunction
+>framedplot("tpplot",[-1,1,-1,1,-1.25,1],angle=-30°,center=[0,0,-0.2],zoom=3):
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{EMT4Plot3D-id-lengkap-056.png}
+    \caption{Paraboloid $z = \frac{x^2+y^2}{2}$ beserta bidang singgungnya di titik $(0{,}5; 0{,}5; 0{,}25)$.}
+\end{figure}
+
+\subsection{Antarmuka Povray dan objek CSG}
+Dengan memuat pustaka \texttt{load povray;}, EMT menerjemahkan permukaan dan bangun ruang menjadi adegan \textit{raytracing} Povray yang mendukung pencahayaan halus, perhitungan vektor normal $\mathbf{n} = \mathbf{r}_u \times \mathbf{r}_v$, konstruksi geometri padat (CSG seperti irisan silinder Steinmetz dan selisih kubus), permukaan implisit \texttt{povsurface()}, hingga visualisasi optimasi program linear dengan metode pengali Lagrange dan simpleks.
+
+\begin{lstlisting}
+>load povray;
+>povstart(zoom=4);
+>c1=povcylinder(-povx,povx,1,povlook(red)); ...
+>c2=povcylinder(-povy,povy,1,povlook(yellow)); ...
+>c3=povcylinder(-povz,povz,1,povlook(blue)); ...
+>writeln(povintersection([c1,c2,c3]));
+>povend;
+\end{lstlisting}
+
+\section{Latihan Tambahan: Kalkulus, Aljabar, dan Trigonometri}
+Berikut adalah 11 latihan penerapan plot 3D beserta analisis matematisnya:
+
+\begin{enumerate}
+    \item \textbf{Paraboloid eliptik:} $z = 4 - x^2 - y^2$ pada $-2 \le x,y \le 2$ (\texttt{plot3d("4-x\^{}2-y\^{}2",r=2,>spectral,>contour)}). Permukaan berbentuk kubah terbuka ke bawah dengan titik tertinggi di $(0,0,4)$ dan kurva tingkat berupa lingkaran konsentris $x^2+y^2 = 4-k$.
+
+    \item \textbf{Titik pelana:} $f(x,y) = x^2 - y^2$ (\texttt{plot3d("x\^{}2-y\^{}2",r=2,>spectral,>contour,>cp)}). Turunan parsial $f_x=2x=0$ dan $f_y=-2y=0$ menghasilkan titik kritis $(0,0)$. Karena determinan Hessian $D = f_{xx}f_{yy} - f_{xy}^2 = (2)(-2) - 0 = -4 < 0$, titik $(0,0)$ merupakan titik pelana dengan kurva tingkat berbentuk hiperbola.
+
+    \item \textbf{Ekstremum lokal:} $f(x,y) = x^3 - 3xy + y^3$ (\texttt{plot3d("x\^{}3-3*x*y+y\^{}3",-2,2,-2,2,>spectral,>contour)}). Sistem $3x^2-3y=0$ dan $3y^2-3x=0$ memberikan titik kritis $(0,0)$ dan $(1,1)$. Dengan $D = 36xy - 9$, titik $(0,0)$ ($D=-9<0$) adalah titik pelana, sedangkan titik $(1,1)$ ($D=27>0,\ f_{xx}=6>0$) adalah minimum lokal dengan nilai $f(1,1) = -1$.
+
+    \item \textbf{Volume benda putar:} Daerah di bawah $y = \sqrt{x}$ untuk $0 \le x \le 4$ diputar mengelilingi sumbu-$x$ (\texttt{plot3d("sqrt(x)",a=0,b=4,rotate=1)}). Terbentuk corong paraboloid dengan volume:
+    \[
+    V = \pi \int_0^4 (\sqrt{x})^2\,dx = \pi \int_0^4 x\,dx = 8\pi \approx 25{,}1327.
+    \]
+
+    \item \textbf{Kerucut dan ketakterdiferensialan:} $z = \sqrt{x^2 + y^2}$ (\texttt{plot3d("sqrt(x\^{}2+y\^{}2)",r=2,>hue,>contour)}). Permukaan membentuk kerucut dengan puncak runcing di $(0,0,0)$. Meskipun kontinu di mana-mana, turunan parsial $f_x$ dan $f_y$ tidak ada di titik asal $(0,0)$ sehingga fungsi tidak terdiferensial di titik tersebut.
+
+    \item \textbf{Bidang dalam ruang:} $x + 2y + 3z = 6 \iff z = \frac{6-x-2y}{3}$ (\texttt{plot3d("(6-x-2*y)/3",0,6,0,3,>hue,>contour)}). Bidang datar miring ini memotong sumbu-$x$ di $(6,0,0)$, sumbu-$y$ di $(0,3,0)$, dan sumbu-$z$ di $(0,0,2)$, dengan kurva tingkat berupa garis-garis lurus sejajar.
+
+    \item \textbf{Elipsoid parametrik:} $\frac{x^2}{4} + \frac{y^2}{9} + z^2 = 1$ dinyatakan oleh $x = 2\cos s\cos t,\ y = 3\cos s\sin t,\ z = \sin s$ untuk $0 \le t \le 2\pi$ dan $-\frac{\pi}{2} \le s \le \frac{\pi}{2}$. Permukaan berupa elipsoid dengan panjang setengah sumbu $a=2$, $b=3$, dan $c=1$.
+
+    \item \textbf{Permukaan periodik:} $z = \sin x \cos y$ pada $[-2\pi, 2\pi]^2$ (\texttt{plot3d("sin(x)*cos(y)",-2*pi,2*pi,-2*pi,2*pi,n=80,>spectral,>contour)}). Permukaan berpola kotak telur dengan periode $2\pi$ pada kedua sumbu, nilai maksimum $1$ (misalnya di $(\frac{\pi}{2}, 0)$), dan minimum $-1$ (misalnya di $(-\frac{\pi}{2}, 0)$).
+
+    \item \textbf{Gelombang melingkar:} $z = \sin\left(\sqrt{x^2+y^2}\right)$ (\texttt{plot3d("sin(sqrt(x\^{}2+y\^{}2))",r=3*pi,n=100,>spectral,>hue)}). Menghasilkan riak air simetris putar beramplitudo konstan $1$ dengan jarak antar puncak gelombang sebesar $2\pi$.
+
+    \item \textbf{Torus parametrik:} $x = (3+\cos u)\cos v,\ y = (3+\cos u)\sin v,\ z = \sin u$ untuk $0 \le u,v \le 2\pi$. Permukaan berbentuk donat dengan jari-jari utama $R=3$ dan jari-jari penampang tabung $r=1$, memiliki luas permukaan $A = 4\pi^2 Rr = 12\pi^2 \approx 118{,}44$.
+
+    \item \textbf{Kurva spiral konis:} $\mathbf{r}(t) = (t\cos t,\ t\sin t,\ t)$ untuk $0 \le t \le 6\pi$ (\texttt{plot3d(t*cos(t),t*sin(t),t,>wire,linewidth=2,wirecolor=red)}). Kurva melilit permukaan kerucut $z = \sqrt{x^2+y^2}$ sebanyak $3$ putaran penuh dengan jari-jari yang melebar sebanding terhadap ketinggian $t$.
+\end{enumerate}
+
+\section{Kesimpulan}
+Notebook \texttt{EMT4Plot3D.en} mendemonstrasikan kemampuan komprehensif Euler Math Toolbox dalam memvisualisasikan objek matematika berdimensi tiga. Melalui fungsi \texttt{plot3d()}, pengguna dapat menggambar grafik fungsi eksplisit dua peubah, mengatur sudut pandang kamera, membentuk permukaan benda putar, memproyeksikan kurva tingkat, hingga memvisualisasikan persamaan implisit dan data statistik 3D.
+
+Integrasi EMT dengan perhitungan simbolik Maxima mempermudah penentuan vektor normal permukaan, titik kritis, serta volume dan luas benda putar, sementara antarmuka Povray memungkinkan rendering objek geometri kompleks dan optimasi ruang secara fotorealistik.
+
+\end{document}

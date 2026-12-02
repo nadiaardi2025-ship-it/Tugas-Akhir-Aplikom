@@ -1,0 +1,283 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{geometry,amsmath,amssymb,graphicx,xcolor,listings,booktabs,array,hyperref,enumitem}
+\geometry{left=3cm,right=3cm,top=3cm,bottom=3cm}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{4pt}
+\definecolor{kodebg}{RGB}{245,245,245}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{kodebg},frame=single,breaklines=true,columns=fullflexible,showstringspaces=false}
+
+\title{\textbf{Visualisasi dan Perhitungan Geometri Menggunakan Euler Math Toolbox (EMT)}}
+\author{Nadia Ardi Anisa\\NIM: 25030630008}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Pendahuluan}
+Notebook \texttt{EMT4Geometry\_Bahasa\_Indonesia.en} membahas penggunaan Euler Math Toolbox (EMT) untuk melakukan visualisasi dan perhitungan geometri secara numerik maupun simbolik. Seluruh fungsi pendukung geometri tersimpan di dalam berkas pustaka \texttt{geometry.e}, sehingga pustaka tersebut perlu dimuat terlebih dahulu sebelum perintah geometri digunakan.
+
+\begin{lstlisting}
+load geometry
+\end{lstlisting}
+
+EMT memadukan kernel numerik Euler untuk penggambaran objek pada bidang koordinat serta mesin aljabar komputer Maxima untuk penurunan persamaan dan perhitungan eksak.
+
+\section{Fungsi-Fungsi Geometri dalam EMT}
+Pustaka \texttt{geometry.e} mengelompokkan fungsi-fungsi utamanya ke dalam tiga kategori sesuai kebutuhan visualisasi dan analisis.
+
+\subsection{Fungsi Penggambar Objek Geometri}
+\begin{center}
+\begin{tabular}{p{5.5cm}p{8cm}}
+\toprule
+Perintah & Kegunaan\\
+\midrule
+\texttt{defaultd:=textheight()*1.5} & Mengatur jarak default penempatan label\\
+\texttt{setPlotRange(x1,x2,y1,y2)} & Menentukan rentang sumbu-$x$ dan sumbu-$y$\\
+\texttt{setPlotRange(r)} & Mengatur pusat $(0,0)$ dengan batas $-r$ sampai $r$\\
+\texttt{plotPoint(P,"P")} & Menggambar titik $P$ beserta labelnya\\
+\texttt{plotSegment(A,B,"AB",d)} & Menggambar ruas garis $AB$ dengan jarak label $d$\\
+\texttt{plotLine(g,"g",d)} & Menggambar garis $g$ beserta labelnya\\
+\texttt{plotCircle(c,"c",v,d)} & Menggambar lingkaran $c$ beserta labelnya\\
+\texttt{plotLabel(label,P,V,d)} & Menuliskan label pada posisi titik $P$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Fungsi Geometri Analitik}
+\begin{center}
+\begin{tabular}{p{6.2cm}p{7.3cm}}
+\toprule
+Perintah & Kegunaan\\
+\midrule
+\texttt{turn(v, phi)}, \texttt{turnLeft}, \texttt{turnRight} & Memutar vektor $v$ sejauh sudut tertentu\\
+\texttt{normalize(v)}, \texttt{crossProduct(v, w)} & Normalisasi dan hasil kali silang vektor\\
+\texttt{lineThrough(A, B)} & Persamaan garis $[a,b,c]$ untuk $ax+by=c$\\
+\texttt{lineWithDirection(A, v)} & Garis melalui $A$ searah vektor $v$\\
+\texttt{getLineDirection(g)}, \texttt{getNormal(g)} & Vektor arah dan vektor normal garis $g$\\
+\texttt{perpendicular(A, g)}, \texttt{parallel(A, g)} & Garis melalui $A$ tegak lurus atau sejajar $g$\\
+\texttt{lineIntersection(g, h)} & Titik potong dua garis $g$ dan $h$\\
+\texttt{projectToLine(A, g)} & Proyeksi tegak lurus titik $A$ ke garis $g$\\
+\texttt{distance(A, B)}, \texttt{quadrance(A, B)} & Jarak dan kuadrat jarak antara titik $A$ dan $B$\\
+\texttt{areaTriangle(A, B, C)} & Luas segitiga $ABC$\\
+\texttt{computeAngle(A, B, C)} & Besar sudut $\angle ABC$\\
+\texttt{angleBisector(A, B, C)} & Garis bagi sudut $\angle ABC$\\
+\texttt{circleWithCenter(A, r)} & Lingkaran berpusat di $A$ berjari-jari $r$\\
+\texttt{circleThrough(A, B, C)} & Lingkaran luar melalui titik $A$, $B$, dan $C$\\
+\texttt{middlePerpendicular(A, B)} & Garis sumbu ruas garis $AB$\\
+\texttt{lineCircleIntersections(g, c)} & Titik potong garis $g$ dan lingkaran $c$\\
+\texttt{circleCircleIntersections(c1, c2)} & Titik potong dua lingkaran $c_1$ dan $c_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Fungsi Geometri Simbolik}
+Untuk analisis eksak dengan Maxima, digunakan fungsi \texttt{getLineEquation(g, x, y)}, \texttt{getHesseForm(g, x, y, A)}, \texttt{quad(A, B)}, \texttt{spread(a, b, c)}, \texttt{crosslaw(a, b, c, sa)}, \texttt{triplespread(sa, sb, sc)}, dan \texttt{doublespread(sa)}.
+
+\section{Contoh 1: Luas, Lingkaran Luar, dan Lingkaran Dalam Segitiga}
+Untuk segitiga dengan titik sudut $A(1,0)$, $B(0,1)$, dan $C(2,2)$, luas segitiga dapat dihitung menggunakan tinggi $AD$ terhadap sisi $BC$ maupun rumus determinan langsung.
+
+\begin{lstlisting}
+setPlotRange(-0.5,2.5,-0.5,2.5);
+A=[1,0]; B=[0,1]; C=[2,2];
+h=perpendicular(A,lineThrough(B,C));
+D=lineIntersection(h,lineThrough(B,C));
+norm(A-D)*norm(B-C)/2
+areaTriangle(A,B,C)
+\end{lstlisting}
+
+Luas segitiga yang diperoleh adalah:
+\[
+L_{\triangle ABC}=\frac{1}{2}\,AD\cdot BC = 1{,}5.
+\]
+
+Lingkaran luar ditentukan melalui \texttt{circleThrough(A,B,C)} dengan pusat $O(1{,}16667;\,1{,}16667)$ dan jari-jari $R \approx 1{,}17851$. Sementara itu, pusat lingkaran dalam $P$ merupakan perpotongan dua garis bagi sudut:
+
+\begin{lstlisting}
+c=circleThrough(A,B,C);
+R=getCircleRadius(c); O=getCircleCenter(c);
+l=angleBisector(A,C,B); g=angleBisector(C,A,B);
+P=lineIntersection(l,g)
+r=norm(P-projectToLine(P,lineThrough(A,B)))
+\end{lstlisting}
+
+Diperoleh pusat lingkaran dalam $P(0{,}86038;\,0{,}86038)$ dan jari-jari dalam $r \approx 0{,}50965$.
+
+\subsection{Pembahasan Latihan Contoh 1}
+\begin{enumerate}
+  \item \textbf{Titik singgung lingkaran dalam:} Proyeksi $P$ ke masing-masing sisi menghasilkan $D=\left(\frac{1}{2},\frac{1}{2}\right)$, $E=\left(\frac{2}{\sqrt{10}},1+\frac{2}{\sqrt{10}}\right)\approx(0{,}63246;\,1{,}31623)$, dan $F=\left(1+\frac{2}{\sqrt{10}},\frac{2}{\sqrt{10}}\right)\approx(1{,}31623;\,0{,}63246)$.
+  \item \textbf{Jenis segitiga titik singgung:} Panjang sisi-sisi $\triangle DEF$ adalah $DE \approx 0{,}82691$, $EF \approx 0{,}96700$, dan $FD \approx 0{,}82691$. Karena $DE=FD$, maka $\triangle DEF$ adalah \textit{segitiga sama kaki}.
+  \item \textbf{Luas $\triangle DEF$:} Menggunakan \texttt{areaTriangle(D,E,F)}, diperoleh $L_{\triangle DEF} \approx 0{,}32434$.
+  \item \textbf{Konkurensi garis bagi ketiga:} Garis bagi ketiga \texttt{angleBisector(A,B,C)} berpotongan dengan garis bagi lainnya tepat di titik $P(0{,}86038;\,0{,}86038)$.
+  \item \textbf{Perbandingan luas lingkaran dan segitiga:}
+  \[
+  L_{\text{lingkaran dalam}} = \pi r^2 \approx 0{,}81602, \quad
+  L_{\triangle ABC} = 1{,}5, \quad
+  L_{\text{lingkaran luar}} = \pi R^2 \approx 4{,}36332.
+  \]
+  Berlaku hubungan urutan luas $L_{\text{lingkaran dalam}} < L_{\triangle ABC} < L_{\text{lingkaran luar}}$, serta hubungan eksak $L_{\triangle ABC} = r \cdot s$ dengan $s$ setengah keliling segitiga.
+\end{enumerate}
+
+\section{Contoh 2: Geometri Simbolik dengan Maxima}
+Dengan menambahkan operator \texttt{\&=}, fungsi-fungsi geometri dapat dijalankan secara simbolik melalui Maxima untuk memperoleh bentuk aljabar eksak.
+
+\begin{lstlisting}
+A &= [1,0]; B &= [0,1]; C &= [2,2];
+c &= lineThrough(B,C)
+$getLineEquation(c,x,y), $solve(%,y) | expand
+h &= perpendicular(A,lineThrough(B,C))
+Q &= lineIntersection(c,h)
+cc &= circleThrough(A,B,C); $cc
+\end{lstlisting}
+
+Hasil simbolik yang diperoleh meliputi persamaan garis $y = \frac{x}{2}+1$, proyeksi $Q\left(\frac{2}{5},\frac{6}{5}\right)$, jarak $AQ = \frac{3}{\sqrt{5}}$, serta lingkaran luar berpusat di $\left(\frac{7}{6},\frac{7}{6}\right)$ dengan jari-jari $R = \frac{5}{3\sqrt{2}}$.
+
+\subsection{Titik Potong Garis-Lingkaran dan Garis Sumbu}
+Perpotongan garis melalui $B(1,2)$ dan $C(2,1)$ dengan lingkaran berpusat di $A(1,0)$ berjari-jari $4$ menghasilkan dua titik eksak $(\sqrt{7}+2,\,1-\sqrt{7})$ dan $(2-\sqrt{7},\,\sqrt{7}+1)$. Sudut keliling yang menghadap busur yang sama terbukti konstan sebesar $69^\circ 17' 42{,}68''$.
+
+Untuk dua titik umum $A(a_1,a_2)$ dan $B(b_1,b_2)$, garis sumbu $g$ yang diperoleh dari perpotongan dua lingkaran berjari-jari $AB$ memiliki persamaan:
+\[
+y = \frac{-(2b_1-2a_1)x + b_2^2 + b_1^2 - a_2^2 - a_1^2}{2b_2-2a_2}.
+\]
+Hasil kali gradien garis sumbu $g$ dengan garis $AB$ memenuhi:
+\[
+\frac{-(b_1-a_1)}{b_2-a_2} \times \frac{b_2-a_2}{b_1-a_1} = -1,
+\]
+yang membuktikan bahwa kedua garis saling tegak lurus.
+
+\section{Contoh 3: Pembuktian dan Optimasi Rumus Heron}
+Dengan meletakkan titik sudut segitiga pada $C(0,0)$, $B(a,0)$, dan $A(x,y)$ dimana $AC=b$ dan $AB=c$, tinggi $y$ memenuhi sistem persamaan $x^2+y^2=b^2$ dan $(x-a)^2+y^2=c^2$.
+
+\begin{lstlisting}
+&assume(a>0);
+sol &= solve([x^2+y^2=b^2,(x-a)^2+y^2=c^2],[x,y]);
+ysol &= y with sol[2][2];
+function H(a,b,c) &= sqrt(factor((ysol*a/2)^2));
+$'H(a,b,c)=H(a,b,c)
+\end{lstlisting}
+
+Substitusi $y$ ke dalam rumus luas $L = \frac{1}{2}ay$ menghasilkan rumus Heron:
+\[
+H(a,b,c) = \frac{\sqrt{(a+b+c)(-a+b+c)(a-b+c)(a+b-c)}}{4} = \sqrt{s(s-a)(s-b)(s-c)}.
+\]
+
+Analisis turunan dan pengali Lagrange terhadap kendala keliling tetap $a+b+c=d$ menunjukkan bahwa luas segitiga mencapai nilai maksimum apabila $a=b=c=\frac{d}{3}$ (segitiga sama sisi), sedangkan untuk dua sisi tetap $a$ dan $b$, luas maksimum dicapai saat $c=\sqrt{a^2+b^2}$ (segitiga siku-siku).
+
+\section{Contoh 4: Garis Euler dan Parabola}
+Pada segitiga sembarang dengan titik sudut $A(-1,-1)$, $B(2,0)$, dan $C(1,2)$, garis Euler menghubungkan titik-titik istimewa segitiga:
+\begin{itemize}
+  \item Pusat lingkaran luar $O\left(\frac{3}{14},\,\frac{5}{14}\right)$,
+  \item Ortosenter (titik potong garis tinggi) $H\left(\frac{11}{7},\,\frac{2}{7}\right)$,
+  \item Titik berat $M = \frac{A+B+C}{3} = \left(\frac{2}{3},\,\frac{1}{3}\right)$.
+\end{itemize}
+
+\begin{lstlisting}
+A::=[-1,-1]; B::=[2,0]; C::=[1,2];
+LL &= circleThrough(A,B,C); O &= getCircleCenter(LL);
+H &= lineIntersection(perpendicular(A,lineThrough(C,B)),...
+  perpendicular(B,lineThrough(A,C)));
+el &= lineThrough(H,O); $getLineEquation(el,x,y)
+M &= (A+B+C)/3;
+$distance(M,H)/distance(M,O)|radcan
+\end{lstlisting}
+
+Persamaan garis Euler yang diperoleh adalah $-\frac{19y}{14} - \frac{x}{14} = -\frac{1}{2}$, dengan perbandingan jarak $MH = 2\,MO$.
+
+Selanjutnya, tempat kedudukan titik $(x,y)$ yang berjarak sama terhadap titik fokus $C(1,2)$ dan garis direktriks $AB$ membentuk kurva parabola miring dengan persamaan:
+\[
+\frac{3y-x+2}{\sqrt{10}} - \sqrt{(2-y)^2+(1-x)^2} = 0,
+\]
+yang dapat dinyatakan sebagai fungsi eksplisit $g(x) = -3x - \sqrt{70}\sqrt{9-2x} + 26$.
+
+\section{Contoh 5: Trigonometri Rasional}
+Trigonometri rasional (N. J. Wildberger) menggantikan konsep jarak dan sudut dengan \textit{kuadrans} ($q=d^2$) dan \textit{spread} ($s=\sin^2\theta$) sehingga perhitungan geometri dapat dilakukan menggunakan bilangan rasional.
+
+\begin{lstlisting}
+a &= 3^2; b &= 4^2; c &= 5^2;
+sa &= a/c; $sa
+$crosslaw(aa,bb,cc,saa)
+$triplespread(sa,sb,sc)
+\end{lstlisting}
+
+Identitas utama dalam trigonometri rasional meliputi:
+\begin{enumerate}
+  \item \textbf{Hukum Silang (\textit{Cross Law}):} $(c+b-a)^2 = 4bc(1-s_a)$.
+  \item \textbf{Aturan \textit{Triple Spread}:} $(s_a+s_b+s_c)^2 = 2(s_a^2+s_b^2+s_c^2) + 4s_a s_b s_c$.
+  \item \textbf{\textit{Spread} Sudut Rangkap:} \texttt{doublespread(a)} $= 4a(1-a)$.
+\end{enumerate}
+
+Konsep ini digunakan pada notebook untuk menurunkan panjang garis bagi sudut, jari-jari lingkaran luar $r_{abc}$, serta membuktikan teorema sudut tali busur secara eksak.
+
+\section{Contoh 6: Jarak Minimal pada Bidang (Titik Fermat)}
+Masalah optimasi jarak mencari titik $M(x,y)$ yang meminimumkan jumlah jarak Euclidean terhadap $n$ titik tetap:
+\begin{itemize}
+  \item \textbf{Dua titik ($MA+MB$):} Kurva level berupa elips dengan fokus $A$ dan $B$, dan nilai minimum dicapai di sepanjang ruas garis $AB$.
+  \item \textbf{Tiga titik ($MA+MB+MC$):} Jika salah satu sudut $\triangle ABC \geq 120^\circ$, titik minimum berimpit dengan titik sudut tersebut. Jika semua sudut $< 120^\circ$, nilai minimum dicapai di titik interior tunggal yang disebut \textit{Titik Fermat}, di mana tiap sisi membentuk sudut $120^\circ$.
+  \item \textbf{Empat titik ($MA+MB+MC+MD$):} Diselesaikan secara numerik menggunakan metode Nelder-Mead (\texttt{neldermin}), menghasilkan titik optimal di bagian dalam segiempat (misalnya pada pusat simetri untuk bentuk persegi).
+\end{itemize}
+
+\section{Contoh 7: Bola Dandelin dengan POV-Ray}
+Bola Dandelin merupakan dua bola di dalam kerucut yang menyinggung selimut kerucut sekaligus menyinggung bidang pemotong kerucut. Pada penampang dua dimensi, lingkaran-lingkaran tersebut menyinggung garis pembentuk kerucut $g_1, g_2$ dan garis potong $g$.
+
+\begin{lstlisting}
+g1 &= lineThrough([0,0],[1,a])
+g2 &= lineThrough([0,0],[-1,a])
+g &= lineThrough([-1,0],[1,1])
+P &= [0,u]
+d1 &= distance(P,projectToLine(P,g1));
+d &= distance(P,projectToLine(P,g));
+sol &= solve(d1^2=d^2,u);
+\end{lstlisting}
+
+Untuk $a=2$, diperoleh pusat bola pada $u_1 = \frac{1}{3}$ dan $u_2 = 1$ dengan jari-jari $d_1 \approx 0{,}14907$ dan $d_2 \approx 0{,}44721$. Titik singgung kedua bola terhadap bidang pemotong menjadi titik fokus elips hasil irisan kerucut, yang divisualisasikan secara tiga dimensi menggunakan pustaka \texttt{povray}.
+
+\section{Contoh 8: Geometri Bumi (Geometri Bola)}
+Pustaka \texttt{spherical.e} menyediakan fungsi navigasi dan pengukuran pada permukaan bola maupun model elipsoid bumi menggunakan koordinat lintang dan bujur dalam radian.
+
+\begin{lstlisting}
+load "spherical.e";
+FMIPA=[rad(-7,-46.467),rad(110,23.05)]
+Solo=[rad(-7,-34.333),rad(110,49.683)];
+Semarang=[rad(-6,-59.05),rad(110,24.533)];
+esdist(FMIPA,Solo)->" km"
+esarea(Solo,FMIPA,Semarang)->" km^2"
+\end{lstlisting}
+
+Hasil perhitungan menunjukkan:
+\begin{itemize}
+  \item Jarak geodesik elipsoid FMIPA UNY -- Solo adalah $53{,}894\text{ km}$ dengan azimuth awal $65{,}34^\circ$.
+  \item Jumlah ketiga sudut segitiga bola FMIPA--Solo--Semarang adalah $180^\circ 0' 10{,}77''$ (melebihi $180^\circ$ akibat kelengkungan bola) dengan luas permukaan sekitar $2123{,}643\text{ km}^2$.
+  \item Lintasan terpendek antar dua titik di permukaan bumi mengikuti busur lingkaran besar (\textit{great circle}), sehingga arah kompas terus berubah sepanjang perjalanan (dihitung menggunakan \texttt{navigate}).
+\end{itemize}
+
+\section{Penyelesaian Latihan Akhir Notebook}
+\begin{enumerate}
+  \item \textbf{Menggambar Segi-$n$ Beraturan:} Dengan pusat $O(0,0)$, jari-jari lingkaran luar $r=3$, dan $n=6$, sudut pusat tiap sisi adalah $\theta = \frac{360^\circ}{n} = 60^\circ$. Titik sudut ke-$k$ ditentukan oleh $A_k = \left(r\cos\frac{2\pi k}{n},\, r\sin\frac{2\pi k}{n}\right)$.
+  \begin{lstlisting}
+O=[0,0]; r=3; n=6;
+A1=O+r*[cos(0),sin(0)]; A2=O+r*[cos(pi/3),sin(pi/3)];
+A3=O+r*[cos(2*pi/3),sin(2*pi/3)]; A4=O+r*[cos(pi),sin(pi)];
+A5=O+r*[cos(4*pi/3),sin(4*pi/3)]; A6=O+r*[cos(5*pi/3),sin(5*pi/3)];
+setPlotRange(4); aspect(1);
+plotCircle(circleWithCenter(O,r));
+plotSegment(A1,A2); plotSegment(A2,A3); plotSegment(A3,A4);
+plotSegment(A4,A5); plotSegment(A5,A6); plotSegment(A6,A1):
+  \end{lstlisting}
+
+  \item \textbf{Parabola Melalui Tiga Titik:} Substitusi titik $A(0,1)$, $B(1,2)$, dan $C(2,5)$ ke persamaan $y = ax^2+bx+c$ menghasilkan sistem persamaan linear $c=1$, $a+b+c=2$, dan $4a+2b+c=5$. Penyelesaiannya adalah $a=1$, $b=0$, $c=1$, sehingga persamaan parabolanya $y = x^2+1$.
+
+  \item \textbf{Segi-4 Garis Singgung:} Untuk persegi dengan titik sudut $A(-2,-2)$, $B(2,-2)$, $C(2,2)$, dan $D(-2,2)$, keempat garis bagi sudut berpotongan di satu titik $I(0,0)$ dengan jarak tegak lurus ke keempat sisi sama besar yaitu $r=2$, dan memenuhi syarat jumlah sisi berhadapan $AB+CD = BC+DA = 8$.
+
+  \item \textbf{Elips dengan Fokus $P(-2,0)$ dan $Q(2,0)$:} Untuk jarak fokus $c=2$ dan sumbu semi-mayor $a=3$, diperoleh $b=\sqrt{a^2-c^2}=\sqrt{5}$ sehingga persamaannya $\frac{x^2}{9}+\frac{y^2}{5}=1$ dengan parameterisasi $x=3\cos t$ dan $y=\sqrt{5}\sin t$.
+
+  \item \textbf{Hiperbola dengan Fokus $P(-2,0)$ dan $Q(2,0)$:} Untuk $c=2$ dan $a=1$, diperoleh $b=\sqrt{c^2-a^2}=\sqrt{3}$ sehingga persamaannya $x^2-\frac{y^2}{3}=1$ dengan parameterisasi $x=\pm\cosh t$ dan $y=\sqrt{3}\sinh t$.
+\end{enumerate}
+
+\section{Kesimpulan}
+Notebook \texttt{EMT4Geometry\_Bahasa\_Indonesia.en} menunjukkan bagaimana EMT dan pustaka \texttt{geometry.e} memadukan visualisasi koordinat serta analisis simbolik Maxima untuk menyelesaikan persoalan geometri bidang, trigonometri rasional, optimasi jarak, irisan kerucut tiga dimensi, hingga navigasi geometri bola secara akurat dan sistematis.
+
+\end{document}
