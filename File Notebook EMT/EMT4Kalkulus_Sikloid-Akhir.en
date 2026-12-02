@@ -1,0 +1,1648 @@
+﻿% * Kalkulus dengan EMT — Bagian Sikloid sampai Akhir
+% 
+% File ini merupakan bagian terpisah dari notebook asli, dimulai dari subbab Sikloid.
+% Isi asli dipertahankan. Catatan, subjudul, koreksi perintah Sikloid, teori, dan latihan
+% ditambahkan sebagai pelengkap. Perintah lama Sikloid yang keliru tetap ditampilkan
+% sebagai komentar agar tidak dijalankan; perintah penggantinya tersedia di bawah.
+% 
+% ** Sikloid
+% 
+% Berikut kita akan menghitung panjang kurva lintasan (sikloid) suatu titik pada lingkaran yang berputar ke kanan pada permukaan
+% datar. Misalkan jari-jari lingkaran tersebut adalah r. Posisi titik pusat lingkaran pada saat t adalah:
+% 
+% latex: (rt,r).
+% 
+% Misalkan posisi titik pada lingkaran tersebut mula-mula (0,0) dan posisinya pada saat t adalah:
+% 
+% latex: (r(t-\sin(t)),r(1-\cos(t))).
+% 
+% Berikut kita plot lintasan tersebut dan beberapa posisi lingkaran ketika t=0, t=pi/2, t=r*pi.
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru): x &= r*(t-sin(t))
+
+                            r (t - sin(t))
+
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru): y &= r*(1-cos(t))
+
+                            r (1 - cos(t))
+
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru): 
+% Berikut kita gambar sikloid untuk r=1.
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru): ex &= x-sin(x); ey &= 1-cos(x); aspect(1);
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru): plot2d(ex,ey,xmin=0,xmax=4pi,square=1); ...
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru):   plot2d("2+cos(x)","1+sin(x)",xmin=0,xmax=2pi,>add,color=blue); ...
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru):   plot2d([2,ex(2)],[1,ey(2)],color=red,>add); ...
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru):   plot2d(ex(2),ey(2),>points,>add,color=red); ...
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru):   plot2d("2pi+cos(x)","1+sin(x)",xmin=0,xmax=2pi,>add,color=blue); ...
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru):   plot2d([2pi,ex(2pi)],[1,ey(2pi)],color=red,>add);  ...
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru):   plot2d(ex(2pi),ey(2pi),>points,>add,color=red):
+Variable or function t not found.
+Error in expression: r*(t-sin(t))-sin(r*(t-sin(t)))
+adaptiveeval:
+    sx=f$(t;args());
+Try "trace errors" to inspect local variables after errors.
+plot2d:
+    dw/n,dw/n^2,dw/n;args());
+% Berikut dihitung panjang lintasan untuk 1 putaran penuh. (Jangan salah menduga bahwa panjang lintasan 1 putaran penuh sama dengan
+% keliling lingkaran!)
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru): ds &= radcan(sqrt(diff(ex,x)^2+diff(ey,x)^2)); $ds=trigsimp(ds) // elemen panjang kurva sikloid
+Maxima said:
+diff: second argument must be a variable; found r*(t-sin(t))
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+ds &= radcan(sqrt(diff(ex,x)^2+diff(ey,x)^2)); $ds=trigsimp(ds ...
+                                             ^
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru): ds &= trigsimp(ds); $ds
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-001.png
+% // latex: {\it ds}
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru): $showev('integrate(ds,x,0,2*pi)) // hitung panjang sikloid satu putaran penuh
+Maxima said:
+defint: variable of integration must be a simple or subscripted variable.
+defint: found r*(t-sin(t))
+#0: showev(f='integrate(ds,r*(t-sin(t)),0,2*pi))
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+ $showev('integrate(ds,x,0,2*pi)) // hitung panjang sikloid sat ...
+                                 ^
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru): integrate(mxm("ds"),0,2*pi) // hitung secara numerik
+Illegal function result in map.
+ %evalexpression:
+    if maps then return %mapexpression1(x,f$;args());
+gauss:
+    if maps then y=%evalexpression(f$,a+h-(h*xn)',maps;args());
+adaptivegauss:
+    t1=gauss(f$,c,c+h;args(),=maps);
+Try "trace errors" to inspect local variables after errors.
+integrate:
+    return adaptivegauss(f$,a,b,eps*1000;args(),=maps);
+% PERINTAH ASLI SIKLOID (dipertahankan, tidak dijalankan karena variabel parametriknya keliru): romberg(mxm("ds"),0,2*pi) // cara lain hitung secara numerik
+Wrong argument!
+
+Cannot combine a symbolic expression here.
+Did you want to create a symbolic expression?
+Then start with &.
+
+Try "trace errors" to inspect local variables after errors.
+romberg:
+    if cols(y)==1 then return y*(b-a); endif;
+Error in:
+romberg(mxm("ds"),0,2*pi) // cara lain hitung secara numerik ...
+                         ^
+% Perhatikan, seperti terlihat pada gambar, panjang sikloid lebih besar daripada keliling lingkarannya, yakni:
+% 
+% latex: 2\pi.
+>
+>
+% 
+% ** Catatan tambahan: hubungan sikloid dan panjang busur Untuk satu
+% lengkungan sikloid, parameter t bergerak dari 0 sampai 2pi. Kecepatan
+% titik pada lintasan adalah ds/dt. Pada interval tersebut, ds/dt = 2r
+% sin(t/2), sehingga panjang satu lengkungan adalah 8r.
+% 
+% 
+% ** Perbaikan perintah Sikloid (perintah yang benar) Persamaan
+% parametrik sikloid menggunakan t sebagai parameter: 
+%% latex: x(t)=r(t-\sin t),\qquad y(t)=r(1-\cos t). 
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-002.png
+% // latex: x(t)=r(t-\sin t),\qquad y(t)=r(1-\cos t). 
+%% Pada perintah lama, ekspresi parametrik x(t) keliru dipakai
+% seolah-olah x adalah variabel bebas. Akibatnya EMT mencari variabel t
+% yang tidak didefinisikan pada evaluasi numerik dan Maxima menerima
+% ekspresi, bukan variabel integrasi sederhana. Perintah berikut
+% mendefinisikan parameter t secara konsisten dan menggunakan fungsi
+% parametrik langsung untuk menggambar satu lengkungan sikloid.
+% 
+% ** Menggambar sikloid untuk r=1
+>0r=1;
+>plot2d("r*(x-sin(x))","r*(1-cos(x))",xmin=0,xmax=2*pi,square=1);
+>insimg;
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-003.png
+% Catatan: Grafik menunjukkan satu lengkungan sikloid dari (0,0), mencapai puncak
+% (pi,2r), kemudian kembali ke (2pi*r,0) untuk r=1.
+% 
+% ** Menentukan turunan parametrik
+>xx &= r*(t-sin(t));
+>yy &= r*(1-cos(t));
+>dx &= diff(xx,t);
+>dy &= diff(yy,t);
+% Catatan: dx dan dy adalah turunan koordinat terhadap parameter t, yaitu komponen
+% kecepatan titik pada lintasan.
+% 
+% ** Menentukan elemen panjang busur
+>ds &= trigsimp(sqrt(dx^2+dy^2));
+% Catatan: ds adalah laju perubahan panjang busur terhadap t. Secara
+% matematis ds/dt = 2r sin(t/2) untuk 0<=t<=2pi.
+% 
+% ** Menghitung panjang satu lengkungan secara simbolik 
+%% latex: L=\int_0^{2\pi}2r\sin(t/2)\,dt=8r.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-004.png
+% // latex: L=\int_0^{2\pi}2r\sin(t/2)\,dt=8r.
+>$integrate(2*r*sin(t/2),t,0,2*pi)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-005.png
+% // latex: 8\,r
+% Catatan: Hasil simboliknya adalah 8r. Untuk r=1, panjang satu lengkungan adalah 8.
+% 
+% ** Memeriksa hasil secara numerik untuk r=1
+>integrate("2*sin(x/2)",0,2*pi)
+8
+% Catatan: Hasil numerik seharusnya mendekati 8; ini memeriksa hasil
+% integral simbolik.
+% 
+% ** Membandingkan dengan keliling lingkaran Keliling lingkaran
+% berjari-jari r adalah 2pi*r, sedangkan panjang satu lengkungan sikloid
+% adalah 8r. Karena 8>2pi, panjang sikloid lebih besar daripada keliling
+% lingkaran.
+% 
+% ** Kurvatur (Kelengkungan) Kurva
+% 
+% image: Osculating.png
+% 
+% Aslinya, kelengkungan kurva diferensiabel (yakni, kurva mulus yang
+% tidak lancip) di titik P didefinisikan melalui lingkaran oskulasi
+% (yaitu, lingkaran yang melalui titik P dan terbaik memperkirakan,
+% paling banyak menyinggung kurva di sekitar P). Pusat dan radius
+% kelengkungan kurva di P adalah pusat dan radius lingkaran oskulasi.
+% Kelengkungan adalah kebalikan dari radius kelengkungan:
+% 
+% latex: \kappa =\frac {1}{R}
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-006.png
+% // latex: \kappa =\frac {1}{R}
+% 
+% dengan R adalah radius kelengkungan. (Setiap lingkaran memiliki
+% kelengkungan ini pada setiap titiknya, dapat diartikan, setiap
+% lingkaran berputar 2pi sejauh 2piR.)
+%% Definisi ini sulit dimanipulasi dan dinyatakan ke dalam rumus untuk
+% kurva umum. Oleh karena itu digunakan definisi lain yang ekivalen.
+% 
+% ** Definisi Kurvatur dengan Fungsi Parametrik Panjang Kurva
+%% Setiap kurva diferensiabel dapat dinyatakan dengan persamaan
+% parametrik terhadap panjang kurva s:
+% 
+% latex: \gamma(s) = (x(s),\ y(s)),
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-007.png
+% // latex: \gamma(s) = (x(s),\ y(s)),
+% 
+% dengan x dan y adalah fungsi riil yang diferensiabel, yang memenuhi:
+% 
+% latex: \|\gamma'(s)\|=\sqrt{x'(s)^2+y'(s)^2}=1.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-008.png
+% // latex: \|\gamma'(s)\|=\sqrt{x'(s)^2+y'(s)^2}=1.
+% 
+% 
+% Ini berarti bahwa vektor singgung
+% 
+% 
+% latex: \mathbf{T}(s)=(x'(s),\ y'(s))
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-009.png
+% // latex: \mathbf{T}(s)=(x'(s),\ y'(s))
+% 
+% 
+% memiliki norm 1 dan merupakan vektor singgung satuan.
+% 
+% Apabila kurvanya memiliki turunan kedua, artinya turunan kedua x dan y
+% ada, maka T'(s) ada. Vektor ini merupakan normal kurva yang arahnya
+% menuju pusat kurvatur, norm-nya merupakan nilai kurvatur
+% (kelengkungan):
+% 
+% latex:  \begin{aligned}\mathbf{T}(s) &= \mathbf{\gamma}'(s),\\ \mathbf{T}^{2}(s) &=1\ \text{(konstanta)}\Rightarrow \mathbf{T}'(s)\cdot \mathbf{T}(s)=0\\ \kappa(s) &=\|\mathbf {T}'(s)\|= \|\mathbf{\gamma}''(s)\|=\sqrt{x''(s)^{2}+y''(s)^{2}}.\end{aligned}
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-010.png
+% // latex:  \begin{aligned}\mathbf{T}(s) &= \mathbf{\gamma}'(s),\\ \mathbf{T}^{2}(s) &=1\ \text{(konstanta)}\Rightarrow \mathbf{T}'(s)\cdot \mathbf{T}(s)=0\\ \kappa(s) &=\|\mathbf {T}'(s)\|= \|\mathbf{\gamma}''(s)\|=\sqrt{x''(s)^{2}+y''(s)^{2}}.\end{aligned}
+% 
+% Nilai
+% 
+% latex: R(s)=\frac{1}{\kappa(s)}
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-011.png
+% // latex: R(s)=\frac{1}{\kappa(s)}
+% 
+% disebut jari-jari (radius) kelengkungan kurva.
+% 
+% Bilangan riil
+% 
+% latex:  k(s) = \pm\kappa(s)
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-012.png
+% // latex:  k(s) = \pm\kappa(s)
+% 
+% disebut nilai kelengkungan bertanda.
+% 
+% Contoh:
+%% Akan ditentukan kurvatur lingkaran
+% 
+% latex: x=r\cos t,\ y= r\sin t.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-013.png
+% // latex: x=r\cos t,\ y= r\sin t.
+>fx &= r*cos(t); fy &=r*sin(t);
+>&assume(t>0,r>0); s &=integrate(sqrt(diff(fx,t)^2+diff(fy,t)^2),t,0,t); s // elemen panjang kurva, panjang busur lingkaran (s)
+
+                                 r t
+
+% Catatan: Hasil perintah merupakan turunan simbolik; gunakan untuk melihat laju perubahan atau membentuk rumus berikutnya.
+>&kill(s); fx &= r*cos(s/r); fy &=r*sin(s/r); // definisi ulang persamaan parametrik terhadap s dengan substitusi t=s/r
+>k &= trigsimp(sqrt(diff(fx,s,2)^2+diff(fy,s,2)^2)); $k // nilai kurvatur lingkaran dengan menggunakan definisi di atas
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-014.png
+% // latex: \frac{1}{r}
+% Catatan: Hasil perintah merupakan turunan simbolik; gunakan untuk melihat laju perubahan atau membentuk rumus berikutnya.
+>
+% Untuk representasi parametrik umum, misalkan
+% 
+% latex: x = x(t),\ y= y(t)
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-015.png
+% // latex: x = x(t),\ y= y(t)
+% 
+% merupakan persamaan parametrik untuk kurva bidang yang
+% terdiferensialkan dua kali. Kurvatur untuk kurva tersebut
+% didefinisikan sebagai
+% 
+% latex: \begin{aligned}\kappa &= \frac{d\phi}{ds}=\frac{\frac{d\phi}{dt}}{\frac{ds}{dt}}\quad (\phi \text{ adalah sudut kemiringan garis singgung dan }s \text{ adalah panjang kurva})\\ &=\frac{\frac{d\phi}{dt}}{\sqrt{(\frac{dx}{dt})^2+(\frac{dy}{dt})^2}}= \frac{\frac{d\phi}{dt}}{\sqrt{x'(t)^2+y'(t)^2}}.\end{aligned}.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-016.png
+% // latex: \begin{aligned}\kappa &= \frac{d\phi}{ds}=\frac{\frac{d\phi}{dt}}{\frac{ds}{dt}}\quad (\phi \text{ adalah sudut kemiringan garis singgung dan }s \text{ adalah panjang kurva})\\ &=\frac{\frac{d\phi}{dt}}{\sqrt{(\frac{dx}{dt})^2+(\frac{dy}{dt})^2}}= \frac{\frac{d\phi}{dt}}{\sqrt{x'(t)^2+y'(t)^2}}.\end{aligned}.
+% 
+% Selanjutnya, pembilang pada persamaan di atas dapat dicari sebagai
+% berikut.
+% 
+% latex: \begin{aligned}\sec^2\phi\frac{d\phi}{dt} &= \frac{d}{dt}\left(\tan\phi\right)= \frac{d}{dt}\left(\frac{dy}{dx}\right)= \frac{d}{dt}\left(\frac{dy/dt}{dx/dt}\right)= \frac{d}{dt}\left(\frac{y'(t)}{x'(t)}\right)=\frac{x'(t)y''(t)-x''(t)y'(t)}{x'(t)^2}.\\ & \\ \frac{d\phi}{dt} &= \frac{1}{\sec^2\phi}\frac{x'(t)y''(t)-x''(t)y'(t)}{x'(t)^2}\\ &= \frac{1}{1+\tan^2\phi}\frac{x'(t)y''(t)-x''(t)y'(t)}{x'(t)^2}\\ &= \frac{1}{1+\left(\frac{y'(t)}{x'(t)}\right)^2}\frac{x'(t)y''(t)-x''(t)y'(t)}{x'(t)^2}\\ &= \frac{x'(t)y''(t)-x''(t)y'(t)}{x'(t)^2+y'(t)^2}.\end{aligned}
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-017.png
+% // latex: \begin{aligned}\sec^2\phi\frac{d\phi}{dt} &= \frac{d}{dt}\left(\tan\phi\right)= \frac{d}{dt}\left(\frac{dy}{dx}\right)= \frac{d}{dt}\left(\frac{dy/dt}{dx/dt}\right)= \frac{d}{dt}\left(\frac{y'(t)}{x'(t)}\right)=\frac{x'(t)y''(t)-x''(t)y'(t)}{x'(t)^2}.\\ & \\ \frac{d\phi}{dt} &= \frac{1}{\sec^2\phi}\frac{x'(t)y''(t)-x''(t)y'(t)}{x'(t)^2}\\ &= \frac{1}{1+\tan^2\phi}\frac{x'(t)y''(t)-x''(t)y'(t)}{x'(t)^2}\\ &= \frac{1}{1+\left(\frac{y'(t)}{x'(t)}\right)^2}\frac{x'(t)y''(t)-x''(t)y'(t)}{x'(t)^2}\\ &= \frac{x'(t)y''(t)-x''(t)y'(t)}{x'(t)^2+y'(t)^2}.\end{aligned}
+% 
+% Jadi, rumus kurvatur untuk kurva parametrik
+% 
+% latex: x=x(t),\ y=y(t)
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-018.png
+% // latex: x=x(t),\ y=y(t)
+% 
+% adalah
+% 
+% latex: \kappa(t) = \frac{x'(t)y''(t)-x''(t)y'(t)}{\left(x'(t)^2+y'(t)^2\right)^{3/2}}.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-019.png
+% // latex: \kappa(t) = \frac{x'(t)y''(t)-x''(t)y'(t)}{\left(x'(t)^2+y'(t)^2\right)^{3/2}}.
+>
+% Jika kurvanya dinyatakan dengan persamaan parametrik pada koordinat
+% kutub
+% 
+% latex: x=r(\theta)\cos\theta,\ y=r(\theta)\sin\theta,
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-020.png
+% // latex: x=r(\theta)\cos\theta,\ y=r(\theta)\sin\theta,
+% 
+% maka rumus kurvaturnya adalah
+% 
+% latex: \kappa(\theta) = \frac{r(\theta)^2+2r'(\theta)^2-r(\theta)r''(\theta)}{\left(r'(\theta)^2+r'(\theta)^2\right)^{3/2}}.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-021.png
+% // latex: \kappa(\theta) = \frac{r(\theta)^2+2r'(\theta)^2-r(\theta)r''(\theta)}{\left(r'(\theta)^2+r'(\theta)^2\right)^{3/2}}.
+% 
+% (Silakan Anda turunkan rumus tersebut!)
+% 
+% 
+% 
+% Contoh:
+%% Lingkaran dengan pusat (0,0) dan jari-jari r dapat dinyatakan dengan
+% persamaan parametrik
+% 
+% latex: x=r\cos t,\ y=r\sin t.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-022.png
+% // latex: x=r\cos t,\ y=r\sin t.
+% 
+% Nilai kelengkungan lingkaran tersebut adalah
+% 
+% latex: \kappa(t)=\frac{x'(t)y''(t)-x''(t)y'(t)}{\left(x'(t)^2+y'(t)^2\right)^{3/2}}=\frac{r^2}{r^3}=\frac 1 r.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-023.png
+% // latex: \kappa(t)=\frac{x'(t)y''(t)-x''(t)y'(t)}{\left(x'(t)^2+y'(t)^2\right)^{3/2}}=\frac{r^2}{r^3}=\frac 1 r.
+% 
+% Hasil cocok dengan definisi kurvatur suatu kelengkungan.
+>
+% Kurva
+% 
+% latex: y=f(x)
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-024.png
+% // latex: y=f(x)
+% 
+% dapat dinyatakan ke dalam persamaan parametrik
+% 
+% latex: x=t,\ y=f(t),\ \text{ dengan } x'(t)=1,\ x''(t)=0,
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-025.png
+% // latex: x=t,\ y=f(t),\ \text{ dengan } x'(t)=1,\ x''(t)=0,
+% 
+% sehingga kurvaturnya adalah
+% 
+% latex: \kappa(t) = \frac{y''(t)}{\left(1+y'(t)^2\right)^{3/2}}.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-026.png
+% // latex: \kappa(t) = \frac{y''(t)}{\left(1+y'(t)^2\right)^{3/2}}.
+% 
+% Contoh:
+%% Akan ditentukan kurvatur parabola
+% 
+% latex: y=ax^2+bx+c.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-027.png
+% // latex: y=ax^2+bx+c.
+>function f(x) &= a*x^2+b*x+c; $y=f(x)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-028.png
+% // latex: y=a\,x^2+b\,x+c
+% Catatan: Perintah ini mendefinisikan fungsi yang dapat dipanggil kembali pada perhitungan berikutnya.
+>function k(x) &= (diff(f(x),x,2))/(1+diff(f(x),x)^2)^(3/2); $'k(x)=k(x) // kelengkungan parabola 
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-029.png
+% // latex: k\left(x\right)=\frac{2\,a}{\left(\left(2\,a\,x+b\right)^2+1\right)  ^{\frac{3}{2}}}
+% Catatan: Hasil perintah merupakan turunan simbolik; gunakan untuk melihat laju perubahan atau membentuk rumus berikutnya.
+>function f(x) &= x^2+x+1; $y=f(x) // akan kita plot kelengkungan parabola untuk a=b=c=1
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-030.png
+% // latex: y=x^2+x+1
+% Catatan: Hasil perintah merupakan turunan simbolik; gunakan untuk melihat laju perubahan atau membentuk rumus berikutnya.
+>function k(x) &= (diff(f(x),x,2))/(1+diff(f(x),x)^2)^(3/2); $'k(x)=k(x) // kelengkungan parabola 
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-031.png
+% // latex: k\left(x\right)=\frac{2}{\left(\left(2\,x+1\right)^2+1\right)^{  \frac{3}{2}}}
+% Catatan: Hasil perintah merupakan turunan simbolik; gunakan untuk
+% melihat laju perubahan atau membentuk rumus berikutnya. Berikut kita
+% gambar parabola tersebut beserta kurva kelengkungan, kurva jari-jari
+% kelengkungan dan salah satu lingkaran oskulasi di titik puncak
+% parabola. Perhatikan, puncak parabola dan jari-jari lingkaran oskulasi
+% di puncak parabola adalah
+% 
+% latex: (-1/2,3/4),\ 1/k(2)=1/2,
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-032.png
+% // latex: (-1/2,3/4),\ 1/k(2)=1/2,
+% 
+% sehingga pusat lingkaran oskulasi adalah (-1/2, 5/4).
+>plot2d(["f(x)", "k(x)"],-2,1, color=[blue,red]); plot2d("1/k(x)",-1.5,1,color=green,>add); ...
+>plot2d("-1/2+1/k(-1/2)*cos(x)","5/4+1/k(-1/2)*sin(x)",xmin=0,xmax=2pi,>add,color=blue):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-033.png
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari
+% data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang
+% variabelnya. Untuk kurva yang dinyatakan dengan fungsi implisit
+% 
+% latex: F(x,y)=0
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-034.png
+% // latex: F(x,y)=0
+% 
+% dengan turunan-turunan parsial
+% 
+% latex: F_x=\frac{\partial F}{\partial x},\ F_y=\frac{\partial F}{\partial y},\ F_{xy}=\frac{\partial}{\partial y}\left(\frac{\partial F}{\partial x}\right),\ F_{xx}=\frac{\partial}{\partial x}\left(\frac{\partial F}{\partial x}\right),\ F_{yy}=\frac{\partial}{\partial y}\left(\frac{\partial F}{\partial y}\right),
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-035.png
+% // latex: F_x=\frac{\partial F}{\partial x},\ F_y=\frac{\partial F}{\partial y},\ F_{xy}=\frac{\partial}{\partial y}\left(\frac{\partial F}{\partial x}\right),\ F_{xx}=\frac{\partial}{\partial x}\left(\frac{\partial F}{\partial x}\right),\ F_{yy}=\frac{\partial}{\partial y}\left(\frac{\partial F}{\partial y}\right),
+% 
+% berlaku
+% 
+% latex: F_x dx+ F_y dy = 0\text{ atau } \frac{dy}{dx}=-\frac{F_x}{F_y},
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-036.png
+% // latex: F_x dx+ F_y dy = 0\text{ atau } \frac{dy}{dx}=-\frac{F_x}{F_y},
+% 
+% sehingga kurvaturnya adalah
+% 
+% latex: \kappa =\frac {F_y^2F_{xx}-2F_xF_yF_{xy}+F_x^2F_{yy}}{\left(F_x^2+F_y^2\right)^{3/2}}.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-037.png
+% // latex: \kappa =\frac {F_y^2F_{xx}-2F_xF_yF_{xy}+F_x^2F_{yy}}{\left(F_x^2+F_y^2\right)^{3/2}}.
+% 
+% (Silakan Anda turunkan sendiri!)
+% 
+% Diketahui persamaan kurva implisit
+%% latex: F(x,y)=0
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-038.png
+% // latex: F(x,y)=0
+%% dengan turunan-turunan parsial
+%% latex: F_x=\frac{\partial F}{\partial x},\ F_y=\frac{\partial F}{\partial y},\ F_{xy}=\frac{\partial}{\partial y}\left(\frac{\partial F}{\partial x}\right),\ F_{xx}=\frac{\partial}{\partial x}\left(\frac{\partial F}{\partial x}\right),\ F_{yy}=\frac{\partial}{\partial y}\left(\frac{\partial F}{\partial y}\right)
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-039.png
+% // latex: F_x=\frac{\partial F}{\partial x},\ F_y=\frac{\partial F}{\partial y},\ F_{xy}=\frac{\partial}{\partial y}\left(\frac{\partial F}{\partial x}\right),\ F_{xx}=\frac{\partial}{\partial x}\left(\frac{\partial F}{\partial x}\right),\ F_{yy}=\frac{\partial}{\partial y}\left(\frac{\partial F}{\partial y}\right)
+%% Berlaku
+%% latex: F_x\,dx+F_y\,dy=0
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-040.png
+% // latex: F_x\,dx+F_y\,dy=0
+%% atau
+%% latex: \frac{dy}{dx}=-\frac{F_x}{F_y}
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-041.png
+% // latex: \frac{dy}{dx}=-\frac{F_x}{F_y}
+%% Turunkan kembali terhadap x
+%% latex: \frac{d^2y}{dx^2}=-\frac{d}{dx}\left(\frac{F_x}{F_y}\right)
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-042.png
+% // latex: \frac{d^2y}{dx^2}=-\frac{d}{dx}\left(\frac{F_x}{F_y}\right)
+%% Dengan aturan turunan pembagian
+%% latex: \frac{d^2y}{dx^2}=-\frac{F_y\frac{dF_x}{dx}-F_x\frac{dF_y}{dx}}{F_y^2}
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-043.png
+% // latex: \frac{d^2y}{dx^2}=-\frac{F_y\frac{dF_x}{dx}-F_x\frac{dF_y}{dx}}{F_y^2}
+%% Karena
+%% latex: \frac{dF_x}{dx}=F_{xx}+F_{xy}\frac{dy}{dx}
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-044.png
+% // latex: \frac{dF_x}{dx}=F_{xx}+F_{xy}\frac{dy}{dx}
+%% dan
+%% latex: \frac{dF_y}{dx}=F_{xy}+F_{yy}\frac{dy}{dx}
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-045.png
+% // latex: \frac{dF_y}{dx}=F_{xy}+F_{yy}\frac{dy}{dx}
+%% Maka
+%% latex: \frac{d^2y}{dx^2}=-\frac{F_y(F_{xx}+F_{xy}y')-F_x(F_{xy}+F_{yy}y')}{F_y^2}
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-046.png
+% // latex: \frac{d^2y}{dx^2}=-\frac{F_y(F_{xx}+F_{xy}y')-F_x(F_{xy}+F_{yy}y')}{F_y^2}
+%% Substitusikan
+%% latex: \frac{dy}{dx}=-\frac{F_x}{F_y}
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-047.png
+% // latex: \frac{dy}{dx}=-\frac{F_x}{F_y}
+%% Sehingga
+%% latex: \frac{d^2y}{dx^2}=-\frac{F_y^2F_{xx}-2F_xF_yF_{xy}+F_x^2F_{yy}}{F_y^3}
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-048.png
+% // latex: \frac{d^2y}{dx^2}=-\frac{F_y^2F_{xx}-2F_xF_yF_{xy}+F_x^2F_{yy}}{F_y^3}
+%% Rumus kurvatur
+%% latex: \kappa=\frac{|y''|}{(1+(y')^2)^{3/2}}
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-049.png
+% // latex: \kappa=\frac{|y''|}{(1+(y')^2)^{3/2}}
+%% Dengan substitusi diperoleh
+%% latex: \kappa=\frac{\left|F_y^2F_{xx}-2F_xF_yF_{xy}+F_x^2F_{yy}\right|}{(F_x^2+F_y^2)^{3/2}}
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-050.png
+% // latex: \kappa=\frac{\left|F_y^2F_{xx}-2F_xF_yF_{xy}+F_x^2F_{yy}\right|}{(F_x^2+F_y^2)^{3/2}}
+%% Jadi, rumus kurvatur kurva implisit adalah
+%% latex: \boxed{\kappa=\frac{\left|F_y^2F_{xx}-2F_xF_yF_{xy}+F_x^2F_{yy}\right|}{(F_x^2+F_y^2)^{3/2}}}
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-051.png
+% // latex: \boxed{\kappa=\frac{\left|F_y^2F_{xx}-2F_xF_yF_{xy}+F_x^2F_{yy}\right|}{(F_x^2+F_y^2)^{3/2}}}
+% 
+% Contoh 1:
+%% Parabola
+% 
+% latex: y=ax^2+bx+c
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-052.png
+% // latex: y=ax^2+bx+c
+% 
+% dapat dinyatakan ke dalam persamaan implisit
+% 
+% latex: ax^2+bx+c-y=0.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-053.png
+% // latex: ax^2+bx+c-y=0.
+>function F(x,y) &=a*x^2+b*x+c-y; $F(x,y)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-054.png
+% // latex: -y+a\,x^2+b\,x+c
+% Catatan: Perintah ini mendefinisikan fungsi yang dapat dipanggil kembali pada perhitungan berikutnya.
+>Fx &= diff(F(x,y),x), Fxx &=diff(F(x,y),x,2), Fy &=diff(F(x,y),y), Fxy &=diff(diff(F(x,y),x),y), Fyy &=diff(F(x,y),y,2)  
+
+                              2 a x + b
+
+
+                                 2 a
+
+
+                                 - 1
+
+
+                                  0
+
+
+                                  0
+
+% Catatan: Hasil perintah merupakan turunan simbolik; gunakan untuk melihat laju perubahan atau membentuk rumus berikutnya.
+>function k(x) &= (Fy^2*Fxx-2*Fx*Fy*Fxy+Fx^2*Fyy)/(Fx^2+Fy^2)^(3/2); $'k(x)=k(x) // kurvatur parabola tersebut
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-055.png
+% // latex: k\left(x\right)=\frac{2\,a}{\left(\left(2\,a\,x+b\right)^2+1\right)  ^{\frac{3}{2}}}
+% Catatan: Hasil perintah merupakan turunan simbolik; gunakan untuk melihat laju perubahan atau membentuk rumus berikutnya.
+% Hasilnya sama dengan sebelumnya yang menggunakan persamaan parabola biasa.
+>
+% * Latihan
+% 
+% - Bukalah buku Kalkulus.
+%% - Cari dan pilih beberapa (paling sedikit 5 fungsi berbeda
+% tipe/bentuk/jenis) fungsi dari buku tersebut, kemudian definisikan di
+% EMT pada baris-baris perintah berikut (jika perlu tambahkan lagi).
+%% - Untuk setiap fungsi, tentukan anti turunannya (jika ada), hitunglah
+% integral tentu dengan batas-batas yang menarik (Anda tentukan
+% sendiri), seperti contoh-contoh tersebut.
+%% - Lakukan hal yang sama untuk fungsi-fungsi yang tidak dapat
+% diintegralkan (cari sedikitnya 3 fungsi).
+%% - Gambar grafik fungsi dan daerah integrasinya pada sumbu koordinat
+% yang sama.
+%% - Gunakan integral tentu untuk mencari luas daerah yang dibatasi oleh
+% dua kurva yang berpotongan di dua titik. (Cari dan gambar kedua kurva
+% dan arsir (warnai) daerah yang dibatasi oleh keduanya.)
+%% - Gunakan integral tentu untuk menghitung volume benda putar kurva y=
+% f(x) yang diputar mengelilingi sumbu x dari x=a sampai x=b, yakni
+% 
+% latex: V = \int_a^b \pi (f(x)^2\ dx.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-056.png
+% // latex: V = \int_a^b \pi (f(x)^2\ dx.
+% 
+% (Pilih fungsinya dan gambar kurva dan benda putar yang dihasilkan.
+% Anda dapat mencari contoh-contoh bagaimana cara menggambar benda hasil
+% perputaran suatu kurva.)
+%% - Gunakan integral tentu untuk menghitung panjang kurva y=f(x) dari
+% x=a sampai x=b dengan menggunakan rumus:
+% 
+% latex: S = \int_a^b \sqrt{1+(f'(x))^2} \ dx.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-057.png
+% // latex: S = \int_a^b \sqrt{1+(f'(x))^2} \ dx.
+% 
+% (Pilih fungsi dan gambar kurvanya.)
+%% - Apabila fungsi dinyatakan dalam koordinat kutub x=f(r,t), y=g(r,t),
+% r=h(t), x=a bersesuaian dengan t=t0 dan x=b bersesuian dengan t=t1,
+% maka rumus di atas akan menjadi:
+% 
+% latex: S=\int_{t_0}^{t_1} \sqrt{x'(t)^2+y'(t)^2}\ dt.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-058.png
+% // latex: S=\int_{t_0}^{t_1} \sqrt{x'(t)^2+y'(t)^2}\ dt.
+% 
+% - Pilih beberapa kurva menarik (selain lingkaran dan parabola) dari
+% buku  kalkulus. Nyatakan setiap kurva tersebut dalam bentuk:
+%%   a. koordinat Kartesius (persamaan y=f(x))
+%%   b. koordinat kutub ( r=r(theta))
+%%   c. persamaan parametrik x=x(t), y=y(t)
+%%   d. persamaan implit F(x,y)=0
+%% - Tentukan kurvatur masing-masing kurva dengan menggunakan keempat
+% representasi tersebut (hasilnya harus sama).
+%% - Gambarlah kurva asli, kurva kurvatur, kurva jari-jari lingkaran
+% oskulasi, dan salah satu lingkaran oskulasinya.
+% 
+% (jawaban ada di akhir)
+>
+>
+>
+% 
+% ** Ringkasan bagian Barisan dan Deret
+% Barisan adalah daftar bilangan yang disusun menurut indeks. Deret adalah
+% penjumlahan suku-suku barisan. Konvergensi barisan berarti nilai suku
+% mendekati suatu limit; konvergensi deret ditentukan oleh limit jumlah parsial.
+% 
+% * Barisan dan Deret
+% 
+% (Catatan: bagian ini belum lengkap. Anda dapat membaca contoh-contoh pengguanaan EMT dan
+% Maxima untuk menghitung limit barisan, rumus jumlah parsial suatu deret, jumlah tak hingga
+% suatu deret konvergen, dan sebagainya. Anda dapat mengeksplor contoh-contoh di EMT atau
+% perbagai panduan penggunaan Maxima di software Maxima atau dari Internet.)
+% 
+% Barisan dapat didefinisikan dengan beberapa cara di dalam EMT, di antaranya:
+% 
+% - dengan cara yang sama seperti mendefinisikan vektor dengan elemen-elemen beraturan
+% (menggunakan titik dua ":");
+%% - menggunakan perintah "sequence" dan rumus barisan (suku ke -n);
+%% - menggunakan perintah "iterate" atau "niterate";
+%% - menggunakan fungsi Maxima "create_list" atau "makelist" untuk menghasilkan barisan
+% simbolik;
+%% - menggunakan fungsi biasa yang inputnya vektor atau barisan;
+%% - menggunakan fungsi rekursif.
+% 
+% EMT menyediakan beberapa perintah (fungsi) terkait barisan, yakni:
+% 
+% - sum: menghitung jumlah semua elemen suatu barisan
+%% - cumsum: jumlah kumulatif suatu barisan
+%% - differences: selisih antar elemen-elemen berturutan
+% 
+% EMT juga dapat digunakan untuk menghitung jumlah deret berhingga maupun deret tak hingga,
+% dengan menggunakan perintah (fungsi) "sum". Perhitungan dapat dilakukan secara numerik
+% maupun simbolik dan eksak.
+% 
+% Berikut adalah beberapa contoh perhitungan barisan dan deret menggunakan EMT.
+>1:10 // barisan sederhana
+[1,  2,  3,  4,  5,  6,  7,  8,  9,  10]
+% Catatan: Periksa keluaran EMT pada baris ini; keluaran tersebut menunjukkan hasil perhitungan/perintah sesuai masukan yang diberikan.
+>1:2:30
+[1,  3,  5,  7,  9,  11,  13,  15,  17,  19,  21,  23,  25,  27,  29]
+% Catatan: Periksa keluaran EMT pada baris ini; keluaran tersebut
+% menunjukkan hasil perhitungan/perintah sesuai masukan yang diberikan.
+% 
+% ** Dasar teori iterasi Iterasi membentuk nilai berikutnya dari nilai
+% sebelumnya, misalnya x_(n+1)=g(x_n). Jika barisan hasil iterasi
+% mendekati L, maka L adalah titik tetap yang memenuhi g(L)=L.
+% 
+% * Iterasi dan Barisan
+% 
+% EMT menyediakan fungsi iterate("g(x)", x0, n) untuk melakukan iterasi
+% 
+% latex: x_{k+1}=g(x_k), \ x_0=x_0, k= 1, 2, 3, ..., n.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-059.png
+% // latex: x_{k+1}=g(x_k), \ x_0=x_0, k= 1, 2, 3, ..., n.
+% 
+% Berikut ini disajikan contoh-contoh penggunaan iterasi dan rekursi
+% dengan EMT. Contoh pertama menunjukkan pertumbuhan dari nilai awal
+% 1000 dengan laju pertambahan 5%, selama 10 periode.
+>q=1.05; iterate("x*q",1000,n=10)'
+         1000 
+         1050 
+       1102.5 
+      1157.63 
+      1215.51 
+      1276.28 
+       1340.1 
+       1407.1 
+      1477.46 
+      1551.33 
+      1628.89 
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+% Contoh berikutnya memperlihatkan bahaya menabung di bank pada masa sekarang! Dengan bunga
+% tabungan sebesar 6% per tahun atau 0.5% per bulan dipotong pajak 20%, dan biaya administrasi
+% 10000 per bulan, tabungan sebesar 1 juta tanpa diambil selama sekitar 10 tahunan akan habis
+% diambil oleh bank!
+>r=0.005; plot2d(iterate("(1+0.8*r)*x-10000",1000000,n=130)):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-060.png
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+% Silakan Anda coba-coba, dengan tabungan minimal berapa agar tidak akan habis diambil oleh
+% bank dengan ketentuan bunga dan biaya administrasi seperti di atas.
+% 
+% Berikut adalah perhitungan minimal tabungan agar aman di bank dengan bunga sebesar r dan
+% biaya administrasi a, pajak bunga 20%.
+>$solve(0.8*r*A-a,A), $% with [r=0.005, a=10] 
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-061.png
+% // latex: \left[ A=\frac{5\,a}{4\,r} \right] 
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-062.png
+% // latex: \left[ A=2500.0 \right] 
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+% Berikut didefinisikan fungsi untuk menghitung saldo tabungan, kemudian dilakukan iterasi.
+>function saldo(x,r,a) := round((1+0.8*r)*x-a,2);
+>iterate({{"saldo",0.005,10}},1000,n=6)
+[1000,  994,  987.98,  981.93,  975.86,  969.76,  963.64]
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+>iterate({{"saldo",0.005,10}},2000,n=6)
+[2000,  1998,  1995.99,  1993.97,  1991.95,  1989.92,  1987.88]
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+>iterate({{"saldo",0.005,10}},2500,n=6)
+[2500,  2500,  2500,  2500,  2500,  2500,  2500]
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+% Tabungan senilai 2,5 juta akan aman dan tidak akan berubah nilai (jika tidak ada penarikan),
+% sedangkan jika tabungan awal kurang dari 2,5 juta, lama kelamaan akan berkurang meskipun
+% tidak pernah dilakukan penarikan uang tabungan.
+>iterate({{"saldo",0.005,10}},3000,n=6)
+[3000,  3002,  3004.01,  3006.03,  3008.05,  3010.08,  3012.12]
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal;
+% amati apakah nilai-nilainya mendekati titik tetap. Tabungan yang lebih
+% dari 2,5 juta baru akan bertambah jika tidak ada penarikan.
+% 
+% Untuk barisan yang lebih kompleks dapat digunakan fungsi "sequence()".
+% Fungsi ini menghitung nilai-nilai x[n] dari semua nilai sebelumnya,
+% x[1],...,x[n-1] yang diketahui.
+%% Berikut adalah contoh barisan Fibonacci.
+% 
+% latex: x_n = x_{n-1}+x_{n-2}, \quad x_1=1, \quad x_2 =1
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-063.png
+% // latex: x_n = x_{n-1}+x_{n-2}, \quad x_1=1, \quad x_2 =1
+>sequence("x[n-1]+x[n-2]",[1,1],15)
+[1,  1,  2,  3,  5,  8,  13,  21,  34,  55,  89,  144,  233,  377,  610]
+% Catatan: Hasil perintah menampilkan suku-suku barisan atau jumlah suku sesuai indeks yang diminta.
+% Barisan Fibonacci memiliki banyak sifat menarik, salah satunya adalah akar pangkat ke-n suku
+% ke-n akan konvergen ke pecahan emas:
+>$'(1+sqrt(5))/2=float((1+sqrt(5))/2)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-064.png
+% // latex: \frac{\sqrt{5}+1}{2}=1.618033988749895
+>plot2d(sequence("x[n-1]+x[n-2]",[1,1],250)^(1/(1:250))):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-065.png
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+% Barisan yang sama juga dapat dihasilkan dengan menggunakan loop.
+>x=ones(500); for k=3 to 500; x[k]=x[k-1]+x[k-2]; end;
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+% Rekursi dapat dilakukan dengan menggunakan rumus yang tergantung pada semua elemen
+% sebelumnya. Pada contoh berikut, elemen ke-n merupakan jumlah (n-1) elemen sebelumnya,
+% dimulai dengan 1 (elemen ke-1). Jelas, nilai elemen ke-n adalah 2^(n-2), untuk n=2, 4, 5,
+% ....
+>sequence("sum(x)",1,10)
+[1,  1,  2,  4,  8,  16,  32,  64,  128,  256]
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari
+% data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang
+% variabelnya. Selain menggunakan ekspresi dalam x dan n, kita juga
+% dapat menggunakan fungsi.
+% 
+% Pada contoh berikut, digunakan iterasi
+% 
+% latex: x_n =A \cdot x_{n-1},
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-066.png
+% // latex: x_n =A \cdot x_{n-1},
+% 
+% dengan A suatu matriks 2x2, dan setiap x[n] merupakan matriks/vektor
+% 2x1.
+>
+>A=[1,1;1,2]; function suku(x,n) := A.x[,n-1]
+>sequence("suku",[1;1],6)
+Real 2 x 6 matrix
+
+            1             2             5            13     ...
+            1             3             8            21     ...
+% Catatan: Hasil perintah menampilkan suku-suku barisan atau jumlah suku
+% sesuai indeks yang diminta. Hasil yang sama juga dapat diperoleh
+% dengan menggunakan fungsi perpangkatan matriks "matrixpower()". Cara
+% ini lebih cepat, karena hanya menggunakan perkalian matriks sebanyak
+% log_2(n).
+% 
+% latex: x_n=A.x_{n-1}=A^2.x_{n-2}=A^3.x_{n-3}= ... = A^{n-1}.x_1.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-067.png
+% // latex: x_n=A.x_{n-1}=A^2.x_{n-2}=A^3.x_{n-3}= ... = A^{n-1}.x_1.
+>sequence("matrixpower(A,n).[1;1]",1,6)
+Real 2 x 6 matrix
+
+            1             5            13            34     ...
+            1             8            21            55     ...
+% Catatan: Hasil perintah menampilkan suku-suku barisan atau jumlah suku sesuai indeks yang diminta.
+>
+% 
+% ** Catatan teori Spiral Theodorus Spiral Theodorus dibentuk dari
+% segitiga siku-siku berurutan dengan satu sisi baru sepanjang 1.
+% Panjang hipotenusa berturut-turut berkaitan dengan akar bilangan asli,
+% sehingga menghasilkan susunan titik berbentuk spiral.
+% 
+% * Spiral Theodorus
+% 
+% image: Spiral_of_Theodorus.png
+%% Spiral Theodorus (spiral segitiga siku-siku) dapat digambar secara
+% rekursif. Rumus rekursifnya adalah:
+% 
+% latex: x_n = \left( 1 + \frac{i}{\sqrt{n-1}} \right) \, x_{n-1}, \quad x_1=1,
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-068.png
+% // latex: x_n = \left( 1 + \frac{i}{\sqrt{n-1}} \right) \, x_{n-1}, \quad x_1=1,
+% 
+% yang menghasilkan barisan bilangan kompleks.
+>function g(n) := 1+I/sqrt(n)
+% Catatan: Perintah ini mendefinisikan fungsi yang dapat dipanggil kembali pada perhitungan berikutnya.
+% Rekursinya dapat dijalankan sebanyak 17 untuk menghasilkan barisan 17 bilangan kompleks,
+% kemudian digambar bilangan-bilangan kompleksnya.
+>x=sequence("g(n-1)*x[n-1]",1,17); plot2d(x,r=3.5); textbox(latex("Spiral\ Theodorus"),0.4):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-069.png
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+% Selanjutnya dihubungan titik 0 dengan titik-titik kompleks tersebut menggunakan loop.
+>for i=1:cols(x); plot2d([0,x[i]],>add); end:
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-070.png
+> 
+% Spiral tersebut juga dapat didefinisikan menggunakan fungsi rekursif, yang tidak memmerlukan
+% indeks dan bilangan kompleks. Dalam hal ini diigunakan vektor kolom pada bidang.
+>function gstep (v) ...
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+$w=[-v[2];v[1]];
+$return v+w/norm(w);
+$endfunction
+% Jika dilakukan iterasi 16 kali dimulai dari [1;0] akan didapatkan matriks yang memuat
+% vektor-vektor dari setiap iterasi.
+>x=iterate("gstep",[1;0],16); plot2d(x[1],x[2],r=3.5,>points):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-071.png
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+% 
+% 
+% ** Dasar teori kekonvergenan iterasi
+% Iterasi x_(n+1)=g(x_n) dapat konvergen menuju titik tetap L. Salah satu
+% kondisi cukup yang umum dipakai adalah |g'(x)|<1 pada lingkungan titik tetap.
+% Kondisi ini membantu menjelaskan mengapa iterasi tertentu mendekati solusi.
+% 
+% * Kekonvergenan
+% 
+% Terkadang kita ingin melakukan iterasi sampai konvergen. Apabila iterasinya tidak konvergen
+% setelah ditunggu lama, Anda dapat menghentikannya dengan menekan tombol [ESC].
+>iterate("cos(x)",1) // iterasi x(n+1)=cos(x(n)), dengan x(0)=1.
+0.739085133216
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+% Iterasi tersebut konvergen ke penyelesaian persamaan
+% 
+% latex: x = \cos(x).
+% 
+% Iterasi ini juga dapat dilakukan pada interval, hasilnya adalah barisan interval yang memuat
+% akar tersebut.
+>hasil := iterate("cos(x)",~1,2~) //iterasi x(n+1)=cos(x(n)), dengan interval awal (1, 2)
+~0.739085133211,0.7390851332133~
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+% Jika interval hasil tersebut sedikit diperlebar, akan terlihat bahwa interval tersebut
+% memuat akar persamaan x=cos(x).
+>h=expand(hasil,100), cos(h) << h
+~0.73908513309,0.73908513333~
+1
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+% Iterasi juga dapat digunakan pada fungsi yang didefinisikan.
+>function f(x) := (x+2/x)/2
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+% Iterasi x(n+1)=f(x(n)) akan konvergen ke akar kuadrat 2.
+>iterate("f",2), sqrt(2)
+1.41421356237
+1.41421356237
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+% Jika pada perintah iterate diberikan tambahan parameter n, maka hasil iterasinya akan
+% ditampilkan mulai dari iterasi pertama sampai ke-n.
+>iterate("f",2,5)
+[2,  1.5,  1.41667,  1.41422,  1.41421,  1.41421]
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+% Untuk iterasi ini tidak dapat dilakukan terhadap interval.
+>niterate("f",~1,2~,5)
+[ ~1,2~,  ~1,2~,  ~1,2~,  ~1,2~,  ~1,2~,  ~1,2~ ]
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+% Perhatikan, hasil iterasinya sama dengan interval awal. Alasannya adalah perhitungan dengan
+% interval bersifat terlalu longgar. Untuk meingkatkan perhitungan pada ekspresi dapat
+% digunakan pembagian intervalnya, menggunakan fungsi ieval().
+>function s(x) := ieval("(x+2/x)/2",x,10)
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal;
+% amati apakah nilai-nilainya mendekati titik tetap. Selanjutnya dapat
+% dilakukan iterasi hingga diperoleh hasil optimal, dan intervalnya
+% tidak semakin mengecil. Hasilnya berupa interval yang memuat akar
+% persamaan:
+% 
+% latex: x = \frac{1}{2} \left( x + \frac{2}{x} \right).
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-072.png
+% // latex: x = \frac{1}{2} \left( x + \frac{2}{x} \right).
+% 
+% Satu-satunya solusi adalah
+%% latex: x = \sqrt2.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-073.png
+% // latex: x = \sqrt2.
+>iterate("s",~1,2~)
+~1.41421356236,1.41421356239~
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal;
+% amati apakah nilai-nilainya mendekati titik tetap. Fungsi "iterate()"
+% juga dapat bekerja pada vektor. Berikut adalah contoh fungsi vektor,
+% yang menghasilkan rata-rata aritmetika dan rata-rata geometri.
+% 
+% latex: (a_{n+1},b_{n+1}) = \left( \frac{a_n+b_n}{2}, \sqrt{a_nb_n} \right)
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-074.png
+% // latex: (a_{n+1},b_{n+1}) = \left( \frac{a_n+b_n}{2}, \sqrt{a_nb_n} \right)
+% 
+% Iterasi ke-n disimpan pada vektor kolom x[n].
+>function g(x) := [(x[1]+x[2])/2;sqrt(x[1]*x[2])]
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+% Iterasi dengan menggunakan fungsi tersebut akan konvergen ke rata-rata aritmetika dan
+% geometri dari nilai-nilai awal. 
+>iterate("g",[1;5])
+      2.60401 
+      2.60401 
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+% Hasil tersebut konvergen agak cepat, seperti kita cek sebagai berikut.
+>iterate("g",[1;5],4)
+            1             3       2.61803       2.60403       2.60401 
+            5       2.23607       2.59002       2.60399       2.60401 
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+% Iterasi pada interval dapat dilakukan dan stabil, namun tidak menunjukkan bahwa limitnya
+% pada batas-batas yang dihitung.
+>iterate("g",[~1~;~5~],4)
+Interval 2 x 5 matrix
+
+~0.999999999999999778,1.00000000000000022~     ...
+~4.99999999999999911,5.00000000000000089~     ...
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal;
+% amati apakah nilai-nilainya mendekati titik tetap. Iterasi berikut
+% konvergen sangat lambat.
+% 
+% latex: x_{n+1} = \sqrt{x_n}.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-075.png
+% // latex: x_{n+1} = \sqrt{x_n}.
+>iterate("sqrt(x)",2,10)
+[2,  1.41421,  1.18921,  1.09051,  1.04427,  1.0219,  1.01089,
+1.00543,  1.00271,  1.00135,  1.00068]
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+% Kekonvergenan iterasi tersebut dapat dipercepatdengan percepatan Steffenson:
+>steffenson("sqrt(x)",2,10)
+[1.04888,  1.00028,  1,  1]
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+% 
+% ** Catatan penggunaan loop
+% Loop menjalankan instruksi berulang. Nilai iterasi dapat disimpan dalam
+% vektor atau matriks agar perubahan setiap langkah dapat diperiksa.
+% 
+% * Iterasi menggunakan Loop yang ditulis Langsung
+% 
+% Berikut adalah beberapa contoh penggunaan loop untuk melakukan iterasi yang ditulis langsung
+% pada baris perintah.
+>x=2; repeat x=(x+2/x)/2; until x^2~=2; end; x,
+1.41421356237
+% Catatan: Hasil perintah menunjukkan tahapan iterasi dari nilai awal; amati apakah nilai-nilainya mendekati titik tetap.
+% Penggabungan matriks menggunakan tanda "|" dapat digunakan untuk menyimpan semua hasil
+% iterasi.
+>v=[1]; for i=2 to 8; v=v|(v[i-1]*i); end; v,
+[1,  2,  6,  24,  120,  720,  5040,  40320]
+% Catatan: Periksa keluaran EMT pada baris ini; keluaran tersebut menunjukkan hasil perhitungan/perintah sesuai masukan yang diberikan.
+% hasil iterasi juga dapat disimpan pada vektor yang sudah ada.
+>v=ones(1,100); for i=2 to cols(v); v[i]=v[i-1]*i; end; ...
+>plot2d(v,logplot=1); textbox(latex(&log(n)),x=0.5):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-076.png
+>A =[0.5,0.2;0.7,0.1]; b=[2;2]; ...
+>x=[1;1]; repeat xnew=A.x-b; until all(xnew~=x); x=xnew; end; ...
+>x,
+     -7.09677 
+     -7.74194 
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+>//
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+% 
+% ** Catatan iterasi di dalam fungsi
+% Dengan membungkus aturan iterasi ke dalam fungsi, proses dapat digunakan
+% kembali untuk berbagai nilai awal dan dapat dibandingkan kecepatan konvergensinya.
+% 
+% * Iterasi di dalam Fungsi
+% 
+% Fungsi atau program juga dapat menggunakan iterasi dan dapat digunakan untuk melakukan iterasi. Berikut adalah beberapa contoh
+% iterasi di dalam fungsi.
+% 
+% Contoh berikut adalah suatu fungsi untuk menghitung berapa lama suatu iterasi konvergen. Nilai fungsi tersebut adalah hasil akhir
+% iterasi dan banyak iterasi sampai konvergen.
+>function map hiter(f$,x0) ...
+% Catatan: Perintah ini mendefinisikan fungsi yang dapat dipanggil kembali pada perhitungan berikutnya.
+$x=x0;
+$maxiter=0;
+$repeat
+$  xnew=f$(x);
+$  maxiter=maxiter+1;
+$  until xnew~=x;
+$  x=xnew;
+$end;
+$return maxiter;
+$endfunction
+% Misalnya, berikut adalah iterasi untuk mendapatkan hampiran akar kuadrat 2, cukup cepat,
+% konvergen pada iterasi ke-5, jika dimulai dari hampiran awal 2.
+>hiter("(x+2/x)/2",2)
+5
+% Catatan: Periksa keluaran EMT pada baris ini; keluaran tersebut menunjukkan hasil perhitungan/perintah sesuai masukan yang diberikan.
+% Karena fungsinya didefinisikan menggunakan "map". maka nilai awalnya dapat berupa vektor.
+>x=1.5:0.1:10; hasil=hiter("(x+2/x)/2",x); ...
+>  plot2d(x,hasil):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-077.png
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+% Dari gambar di atas terlihat bahwa kekonvergenan iterasinya semakin lambat, untuk nilai awal
+% semakin besar, namun penambahnnya tidak kontinu. Kita dapat menemukan kapan maksimum
+% iterasinya bertambah.
+>hasil[1:10]
+[4,  5,  5,  5,  5,  5,  6,  6,  6,  6]
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+>x[nonzeros(differences(hasil))]
+[1.5,  2,  3.4,  6.6]
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+% maksimum iterasi sampai konvergen meningkat pada saat nilai awalnya 1.5, 2, 3.4, dan 6.6.
+% 
+% Contoh berikutnya adalah metode Newton pada polinomial kompleks berderajat 3.
+>p &= x^3-1; newton &= x-p/diff(p,x); $newton
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-078.png
+% // latex: x-\frac{x^3-1}{3\,x^2}
+% Catatan: Hasil perintah merupakan turunan simbolik; gunakan untuk melihat laju perubahan atau membentuk rumus berikutnya.
+% Selanjutnya didefinisikan fungsi untuk melakukan iterasi (aslinya 10 kali).
+>function iterasi(f$,x,n=10) ...
+% Catatan: Hasil perintah merupakan turunan simbolik; gunakan untuk melihat laju perubahan atau membentuk rumus berikutnya.
+$loop 1 to n; x=f$(x); end;
+$return x;
+$endfunction
+% Kita mulai dengan menentukan titik-titik grid pada bidang kompleksnya.
+>r=1.5; x=linspace(-r,r,501); Z=x+I*x'; W=iterasi(newton,Z);
+% Catatan: Hasil perintah merupakan turunan simbolik; gunakan untuk melihat laju perubahan atau membentuk rumus berikutnya.
+% Berikut adalah akar-akar polinomial di atas.
+>z=&solve(p)()
+[ -0.5+0.866025i,  -0.5-0.866025i,  1+0i  ]
+% Catatan: Hasil perintah merupakan solusi persamaan atau nilai parameter yang memenuhi persamaan.
+% Untuk menggambar hasil iterasinya, dihitung jarak dari hasil iterasi ke-10 ke masing-masing
+% akar, kemudian digunakan untuk menghitung warna yang akan digambar, yang menunjukkan limit
+% untuk masing-masing nilai awal. 
+% 
+% Fungsi plotrgb() menggunakan jendela gambar terkini untuk menggambar warna RGB sebagai
+% matriks.
+>C=rgb(max(abs(W-z[1]),1),max(abs(W-z[2]),1),max(abs(W-z[3]),1)); ...
+>  plot2d(none,-r,r,-r,r); plotrgb(C):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-079.png
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+% 
+% ** Dasar teori iterasi simbolik
+% Iterasi simbolik menghasilkan ekspresi, bukan hanya bilangan. Hal ini
+% berguna untuk melihat pola suku atau bentuk umum sebelum dihitung numerik.
+% 
+% * Iterasi Simbolik
+% 
+% Seperti sudah dibahas sebelumnya, untuk menghasilkan barisan ekspresi simbolik dengan Maxima
+% dapat digunakan fungsi makelist().
+>&powerdisp:true // untuk menampilkan deret pangkat mulai dari suku berpangkat terkecil
+
+                                 true
+
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+>deret &= makelist(taylor(exp(x),x,0,k),k,1,3); $deret // barisan deret Taylor untuk e^x
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-080.png
+% // latex: \left[ 1+x , 1+x+\frac{x^2}{2} , 1+x+\frac{x^2}{2}+\frac{x^3}{6}   \right] 
+% Catatan: Hasil perintah merupakan polinom Taylor yang digunakan sebagai hampiran fungsi di sekitar titik pusat.
+% Untuk mengubah barisan deret tersebut menjadi vektor string di EMT digunakan fungsi
+% mxm2str(). Selanjutnya, vektor string/ekspresi hasilnya dapat digambar seperti menggambar
+% vektor eskpresi pada EMT.
+>plot2d("exp(x)",0,3); // plot fungsi aslinya, e^x
+>plot2d(mxm2str("deret"),>add,color=4:6): // plot ketiga deret taylor hampiran fungsi tersebut
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-081.png
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang variabelnya.
+% Selain cara di atas dapat juga dengan cara menggunakan indeks pada vektor/list yang
+% dihasilkan.
+>$deret[3]
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-082.png
+% // latex: 1+x+\frac{x^2}{2}+\frac{x^3}{6}
+>plot2d(["exp(x)",&deret[1],&deret[2],&deret[3]],0,3,color=1:4):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-083.png
+>$sum(sin(k*x)/k,k,1,5)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-084.png
+% // latex: \sin x+\frac{\sin \left(2\,x\right)}{2}+\frac{\sin \left(3\,x  \right)}{3}+\frac{\sin \left(4\,x\right)}{4}+\frac{\sin \left(5\,x  \right)}{5}
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari
+% data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang
+% variabelnya. Berikut adalah cara menggambar kurva
+% 
+% latex: y=\sin(x) + \dfrac{\sin 3x}{3} + \dfrac{\sin 5x}{5} + \ldots.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-085.png
+% // latex: y=\sin(x) + \dfrac{\sin 3x}{3} + \dfrac{\sin 5x}{5} + \ldots.
+>plot2d(&sum(sin((2*k+1)*x)/(2*k+1),k,0,20),0,2pi):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-086.png
+% Catatan: Perintah ini menggambar kurva atau visualisasi dari
+% data/fungsi yang diberikan; perhatikan bentuk grafik dan rentang
+% variabelnya. Hal serupa juga dapat dilakukan dengan menggunakan
+% matriks, misalkan kita akan menggambar kurva
+% 
+% latex: y = \sum_{k=1}^{100} \dfrac{\sin(kx)}{k},\quad 0\le x\le 2\pi.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-087.png
+% // latex: y = \sum_{k=1}^{100} \dfrac{\sin(kx)}{k},\quad 0\le x\le 2\pi.
+% 
+% 
+% 
+>x=linspace(0,2pi,1000); k=1:100; y=sum(sin(k*x')/k)'; plot2d(x,y):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-088.png
+>
+% 
+% ** Catatan tabel fungsi Tabel fungsi menyajikan nilai suatu ekspresi
+% untuk beberapa indeks atau parameter. Hasilnya memudahkan pengamatan
+% pola turunan maupun barisan.
+% 
+% * Tabel Fungsi
+% 
+% Terdapat cara menarik untuk menghasilkan barisan dengan ekspresi
+% Maxima. Perintah mxmtable() berguna untuk menampilkan dan menggambar
+% barisan dan menghasilkan barisan sebagai vektor kolom.
+% 
+% Sebagai contoh berikut adalah barisan turunan ke-n x^x di x=1.
+>mxmtable("diffat(x^x,x=1,n)","n",1,8,frac=1);
+        1 
+        2 
+        3 
+        8 
+       10 
+       54 
+      -42 
+      944 
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-089.png
+% Catatan: Hasil perintah disajikan sebagai tabel nilai untuk beberapa indeks.
+>
+>$'sum(k, k, 1, n) = factor(ev(sum(k, k, 1, n),simpsum=true)) // simpsum:menghitung deret secara simbolik
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-090.png
+% // latex: \sum_{k=1}^{n}{k}=\frac{n\,\left(1+n\right)}{2}
+>$'sum(1/(3^k+k), k, 0, inf) = factor(ev(sum(1/(3^k+k), k, 0, inf),simpsum=true))
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-091.png
+% // latex: \sum_{k=0}^{\infty }{\frac{1}{k+3^{k}}}=\sum_{k=0}^{\infty }{\frac{  1}{k+3^{k}}}
+% Catatan: Hasil perintah menampilkan suku-suku barisan atau jumlah suku sesuai indeks yang diminta.
+% Di sini masih gagal, hasilnya tidak dihitung.
+>
+>$'sum(1/x^2, x, 1, inf)= ev(sum(1/x^2, x, 1, inf),simpsum=true) // ev: menghitung nilai ekspresi
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-092.png
+% // latex: \sum_{x=1}^{\infty }{\frac{1}{x^2}}=\frac{\pi^2}{6}
+>$'sum((-1)^(k-1)/k, k, 1, inf) = factor(ev(sum((-1)^(x-1)/x, x, 1, inf),simpsum=true))
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-093.png
+% // latex: \sum_{k=1}^{\infty }{\frac{\left(-1\right)^{-1+k}}{k}}=-\sum_{x=1  }^{\infty }{\frac{\left(-1\right)^{x}}{x}}
+% Catatan: Hasil perintah menampilkan suku-suku barisan atau jumlah suku sesuai indeks yang diminta.
+% Di sini masih gagal, hasilnya tidak dihitung.
+>$'sum((-1)^k/(2*k-1), k, 1, inf) = factor(ev(sum((-1)^k/(2*k-1), k, 1, inf),simpsum=true))
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-094.png
+% // latex: \sum_{k=1}^{\infty }{\frac{\left(-1\right)^{k}}{-1+2\,k}}=\sum_{k=1  }^{\infty }{\frac{\left(-1\right)^{k}}{-1+2\,k}}
+>$ev(sum(1/n!, n, 0, inf),simpsum=true)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-095.png
+% // latex: \sum_{n=0}^{\infty }{\frac{1}{n!}}
+% Catatan: Hasil perintah menampilkan suku-suku barisan atau jumlah suku sesuai indeks yang diminta.
+% Di sini masih gagal, hasilnya tidak dihitung, harusnya hasilnya e.
+>&assume(abs(x)<1); $'sum(a*x^k, k, 0, inf)=ev(sum(a*x^k, k, 0, inf),simpsum=true), &forget(abs(x)<1);
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-096.png
+% // latex: a\,\sum_{k=0}^{\infty }{x^{k}}=\frac{a}{1-x}
+% Catatan: Hasil perintah menampilkan suku-suku barisan atau jumlah suku sesuai indeks yang diminta.
+% Deret geometri tak hingga, dengan asumsi rasional antara -1 dan 1.
+>$'sum(x^k/k!,k,0,inf)=ev(sum(x^k/k!,k,0,inf),simpsum=true)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-097.png
+% // latex: \sum_{k=0}^{\infty }{\frac{x^{k}}{k!}}=\sum_{k=0}^{\infty }{\frac{x  ^{k}}{k!}}
+>$limit(sum(x^k/k!,k,0,n),n,inf)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-098.png
+% // latex: \lim_{n\rightarrow \infty }{\sum_{k=0}^{n}{\frac{x^{k}}{k!}}}
+>function d(n) &= sum(1/(k^2-k),k,2,n); $'d(n)=d(n)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-099.png
+% // latex: d\left(n\right)=\sum_{k=2}^{n}{\frac{1}{-k+k^2}}
+>$d(10)=ev(d(10),simpsum=true)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-100.png
+% // latex: \sum_{k=2}^{10}{\frac{1}{-k+k^2}}=\frac{9}{10}
+>$d(100)=ev(d(100),simpsum=true)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-101.png
+% // latex: \sum_{k=2}^{100}{\frac{1}{-k+k^2}}=\frac{99}{100}
+>
+>
+% 
+% ** Dasar teori Deret Taylor Jika f memiliki turunan yang cukup di
+% sekitar a, fungsi dapat dihampiri oleh polinom Taylor: sum_{k=0}^n
+% f^(k)(a)(x-a)^k/k!. Semakin banyak suku umumnya memberi hampiran lebih
+% baik di sekitar titik pusat a.
+% 
+% * Deret Taylor
+% 
+% Deret Taylor suatu fungsi f yang diferensiabel sampai tak hingga di
+% sekitar x=a adalah:
+% 
+% latex: f(x) = \sum_{k=0}^\infty \frac{(x-a)^k f^{(k)}(a)}{k!}.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-102.png
+% // latex: f(x) = \sum_{k=0}^\infty \frac{(x-a)^k f^{(k)}(a)}{k!}.
+>$'e^x =taylor(exp(x),x,0,10) // deret Taylor e^x di sekitar x=0, sampai suku ke-11
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-103.png
+% // latex: e^{x}=1+x+\frac{x^2}{2}+\frac{x^3}{6}+\frac{x^4}{24}+\frac{x^5}{120  }+\frac{x^6}{720}+\frac{x^7}{5040}+\frac{x^8}{40320}+\frac{x^9}{  362880}+\frac{x^{10}}{3628800}
+>$'log(x)=taylor(log(x),x,1,10)// deret log(x) di sekitar x=1
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-104.png
+% // latex: \log x=-1-\frac{\left(-1+x\right)^2}{2}+\frac{\left(-1+x\right)^3}{  3}-\frac{\left(-1+x\right)^4}{4}+\frac{\left(-1+x\right)^5}{5}-  \frac{\left(-1+x\right)^6}{6}+\frac{\left(-1+x\right)^7}{7}-\frac{  \left(-1+x\right)^8}{8}+\frac{\left(-1+x\right)^9}{9}-\frac{\left(-1  +x\right)^{10}}{10}+x
+>
+>
+>
+>
+>
+>
+% 
+% ** Latihan tambahan dan penyelesaian dengan EMT Soal-soal berikut
+% ditambahkan sebagai latihan. Isi asli di atas tetap dipertahankan.
+% 
+% ** Latihan 1 — Panjang satu lengkungan sikloid 
+%% Soal:
+%% latex: x(t)=2(t-\sin t),\quad y(t)=2(1-\cos t),\quad 0\leq t\leq 2\pi. Tentukan panjang satu lengkungan sikloid. 
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-105.png
+% // latex: x(t)=2(t-\sin t),\quad y(t)=2(1-\cos t),\quad 0\leq t\leq 2\pi. Tentukan panjang satu lengkungan sikloid. 
+%% Penyelesaian: gunakan rumus panjang kurva parametrik 
+%% latex: L=\int_a^b\sqrt{(x'(t))^2+(y'(t))^2}\,dt.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-106.png
+% // latex: L=\int_a^b\sqrt{(x'(t))^2+(y'(t))^2}\,dt.
+>$integrate(4*sin(t/2),t,0,2*pi)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-107.png
+% // latex: 16
+% Catatan hasil: panjang satu lengkungan adalah 16 satuan karena r=2 dan
+% L=8r.
+% 
+% ** Latihan 2 — Kelengkungan lingkaran 
+%% Soal: 
+%% latex: x(t)=3\cos t,\qquad y(t)=3\sin t. 
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-108.png
+% // latex: x(t)=3\cos t,\qquad y(t)=3\sin t. 
+%% Tentukan kelengkungan lingkaran tersebut. 
+%% Teori: kelengkungan lingkaran berjari-jari R adalah kappa=1/R.
+>R=3; kappa=1/R
+0.333333333333
+% Catatan hasil: kelengkungan bernilai 1/3, sesuai kebalikan jari-jari
+% lingkaran.
+% 
+% ** Latihan 3 — Barisan aritmetika 
+%% Soal: 
+%% latex: a_n=3+2(n-1). 
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-109.png
+% // latex: a_n=3+2(n-1). 
+%% Tentukan sepuluh suku pertama dan jumlahnya.
+>a=3; d=2; n=1:10; a+(n-1)*d
+[3,  5,  7,  9,  11,  13,  15,  17,  19,  21]
+>$sum(3+2*(k-1),k,1,10)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-110.png
+% // latex: 120
+% Catatan hasil: keluaran berisi sepuluh suku pertama barisan
+% aritmetika, yaitu 3,5,7,...,21.  
+%% Catatan hasil: jumlah sepuluh suku pertama adalah 120.
+% 
+% ** Latihan 4 — Deret geometri
+%% Soal:
+%% latex: S_5=\sum_{k=0}^{4}3(1/2)^k. 
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-111.png
+% // latex: S_5=\sum_{k=0}^{4}3(1/2)^k. 
+%% Hitung jumlah lima suku pertama.
+% 
+% 
+>$sum(3*(1/2)^k,k,0,4)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-112.png
+% // latex: \frac{93}{16}
+% Catatan hasil: perintah menjumlahkan lima suku deret geometri;
+% hasilnya 93/16.
+>
+% ** Latihan 5 — Iterasi titik tetap 
+%% Soal: 
+%% latex: x_{n+1}=\cos x_n,\qquad x_0=1. 
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-113.png
+% // latex: x_{n+1}=\cos x_n,\qquad x_0=1. 
+%% Tampilkan beberapa iterasi pertama.
+>iterate("cos(x)",1,8)
+[1,  0.540302,  0.857553,  0.65429,  0.79348,  0.701369,  0.76396,
+0.722102,  0.750418]
+% Catatan hasil: nilai iterasi bergerak menuju titik tetap yang memenuhi
+% x=cos(x).
+% 
+% ** Latihan 6 — Hampiran akar dengan Newton 
+%% Soal: 
+%% latex: p(x)=x^2-2. 
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-114.png
+% // latex: p(x)=x^2-2. 
+%% Gunakan metode Newton dengan tebakan awal x_0=1.5 untuk menghampiri
+% akar positif.
+>p &= x^2-2; newton &= x-p/diff(p,x);
+>$ev(newton,x=1.5)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-115.png
+% // latex: 1.416666666666667
+% Catatan: Rumus iterasi Newton diperoleh dari
+% x_(n+1)=x_n-p(x_n)/p'(x_n).
+%% Catatan hasil: substitusi nilai awal menghasilkan pendekatan langkah
+% pertama menuju akar sqrt(2).
+% 
+% ** Latihan 7 — Polinom Taylor
+%% Soal:
+%% latex: f(x)=e^x.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-116.png
+% // latex: f(x)=e^x.
+%% Tentukan polinom Taylor derajat 3 di sekitar x=0.
+% 
+% 
+>$taylor(exp(x),x,0,3)
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-117.png
+% // latex: 1+x+\frac{x^2}{2}+\frac{x^3}{6}
+% Catatan hasil: polinom yang diperoleh adalah 1+x+x^2/2+x^3/6, sebagai
+% hampiran e^x di sekitar 0.
+>
+% ** Catatan akhir Pastikan setiap blok perintah dijalankan berurutan di
+% EMT. Jika EMT yang digunakan memiliki perbedaan sintaks versi, periksa
+% pesan error pada perintah terkait.
+% 
+% ** Pelengkapan Latihan Kalkulus (Sikloid sampai Akhir) Bagian ini
+% melengkapi seluruh petunjuk latihan pada subbab Sikloid. Isi asli di
+% atas tetap dipertahankan. Fungsi-fungsi yang dipilih merupakan contoh
+% standar yang lazim dibahas dalam buku Kalkulus. Karena buku tertentu
+% tidak disertakan, contoh ini bukan kutipan langsung dari satu buku
+% tertentu.
+% 
+% ** A. Lima fungsi dengan antiturunan elementer Antiturunan F dari f
+% memenuhi F'(x)=f(x). Integral tentu dihitung dengan teorema dasar
+% kalkulus: integral_a^b f(x) dx = F(b)-F(a). Di bawah ini setiap fungsi
+% didefinisikan secara numerik, antiturunannya dicari secara simbolik,
+% integral tentu dihitung secara numerik, dan daerahnya digambar.
+% 
+% ** A.1 Fungsi polinomial
+%% Soal:
+%% tentukan antiturunan f(x)=x^2+2x dan hitung integral dari 0 sampai 2.
+% latex: f(x)=x^2+2x,\qquad \int_0^2(x^2+2x)\,dx.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-118.png
+% // latex: f(x)=x^2+2x,\qquad \int_0^2(x^2+2x)\,dx.
+>function fA(x) := x^2+2*x;
+>&integrate(u^2+2*u,u)
+
+                                     3
+                                2   u
+                               u  + --
+                                    3
+
+>integrate("fA",0,2)
+6.66666666667
+% Catatan: Antiturunannya adalah x^3/3+x^2. Nilai integral tentu adalah 20/3.
+>xa=linspace(0,2,200); ya=fA(xa); plot2d([xa,2,0],[ya,0,0],>filled,style="/",fillcolor=red); plot2d("fA",0,2,>add,color=blue):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-119.png
+% Catatan grafik: Kurva fA berada di atas sumbu-x pada interval [0,2].
+% Poligon yang diarsir menunjukkan daerah yang luasnya sama dengan nilai
+% integral tentu.
+% 
+% ** A.2 Fungsi eksponensial
+%% Soal: tentukan antiturunan f(x)=e^x dan hitung integral dari 0 sampai
+% 1. 
+%% latex: f(x)=e^x,\qquad \int_0^1 e^x\,dx.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-120.png
+% // latex: f(x)=e^x,\qquad \int_0^1 e^x\,dx.
+>function fB(x) := exp(x);
+>&integrate(exp(u),u)
+
+                                   u
+                                  E
+
+>integrate("fB",0,1)
+1.71828182846
+% Catatan: Antiturunannya adalah e^x. Nilai integral tentu adalah e-1, sekitar 1.71828.
+>xb=linspace(0,1,200); yb=fB(xb); plot2d([xb,1,0],[yb,0,0],>filled,style="/",fillcolor=red); plot2d("fB",0,1,>add,color=blue):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-121.png
+% Catatan grafik: Daerah yang diarsir berada di bawah kurva eksponensial
+% dan di atas sumbu-x dari x=0 sampai x=1.
+% 
+% ** A.3 Fungsi trigonometri 
+%% Soal: tentukan antiturunan f(x)=sin(x) dan hitung integral dari 0
+% sampai pi. 
+%% latex: f(x)=\sin x,\qquad \int_0^{\pi}\sin x\,dx.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-122.png
+% // latex: f(x)=\sin x,\qquad \int_0^{\pi}\sin x\,dx.
+>function fC(x) := sin(x);
+>&integrate(sin(u),u)
+
+                               - cos(u)
+
+>integrate("fC",0,pi)
+2
+% Catatan: Antiturunannya adalah -cos(x). Nilai integral tentu adalah 2.
+>xc=linspace(0,pi,200); yc=fC(xc); plot2d([xc,pi,0],[yc,0,0],>filled,style="/",fillcolor=red); plot2d("fC",0,pi,>add,color=blue):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-123.png
+% Catatan grafik: Pada interval [0,pi], sin(x) tidak negatif sehingga
+% integral sama dengan luas daerah yang diarsir.
+% 
+% ** A.4 Fungsi rasional 
+%% Soal: tentukan antiturunan f(x)=1/(1+x^2) dan hitung integral dari 0
+% sampai 1. 
+%% latex: f(x)=\frac{1}{1+x^2},\qquad \int_0^1\frac{1}{1+x^2}\,dx.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-124.png
+% // latex: f(x)=\frac{1}{1+x^2},\qquad \int_0^1\frac{1}{1+x^2}\,dx.
+>function fD(x) := 1/(1+x^2);
+>&integrate(1/(1+u^2),u)
+
+                               atan(u)
+
+>integrate("fD",0,1)
+0.785398163397
+% Catatan: Antiturunannya adalah arctan(x). Nilai integral tentu adalah pi/4,
+% sekitar 0.785398.
+>xd=linspace(0,1,200); yd=fD(xd); plot2d([xd,1,0],[yd,0,0],>filled,style="/",fillcolor=red); plot2d("fD",0,1,>add,color=blue):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-125.png
+% Catatan grafik: Daerah di bawah kurva pada interval [0,1] menunjukkan
+% nilai pi/4.
+% 
+% ** A.5 Fungsi pangkat pecahan 
+%% Soal: tentukan antiturunan f(x)=sqrt(x) dan hitung integral dari 0
+% sampai 4. 
+%% latex: f(x)=\sqrt{x},\qquad \int_0^4\sqrt{x}\,dx.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-126.png
+% // latex: f(x)=\sqrt{x},\qquad \int_0^4\sqrt{x}\,dx.
+>function fE(x) := sqrt(x);
+>&integrate(sqrt(u),u)
+
+                                   3/2
+                                2 u
+                                ------
+                                  3
+
+>integrate("fE",0,4)
+5.33333333333
+% Catatan: Antiturunannya adalah (2/3)x^(3/2). Nilai integral tentu adalah 16/3.
+>xe=linspace(0,4,200); ye=fE(xe); plot2d([xe,4,0],[ye,0,0],>filled,style="/",fillcolor=red); plot2d("fE",0,4,>add,color=blue):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-127.png
+% Catatan grafik: Fungsi terdefinisi pada x>=0. Daerah yang diarsir
+% merupakan luas di bawah kurva dari x=0 sampai x=4.
+% 
+% ** B. Tiga fungsi yang tidak memiliki antiturunan elementer Catatan
+% teori: Istilah "tidak dapat diintegralkan" pada latihan ini dimaknai
+% sebagai tidak mempunyai antiturunan dalam fungsi-fungsi elementer.
+% Fungsi tersebut tetap mempunyai integral tentu pada interval yang
+% sesuai; nilainya dapat dihitung secara numerik oleh EMT. Beberapa
+% antiturunan dinyatakan dengan fungsi khusus, misalnya erf atau Si,
+% bukan kombinasi fungsi elementer biasa.
+% 
+% ** B.1 Fungsi eksponensial Gaussian 
+%% Soal: hitung integral exp(-x^2) dari 0 sampai 1 dan gambar daerahnya. 
+%% latex: g_1(x)=e^{-x^2},\qquad \int_0^1e^{-x^2}\,dx.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-128.png
+% // latex: g_1(x)=e^{-x^2},\qquad \int_0^1e^{-x^2}\,dx.
+>function gA(x) := exp(-x^2);
+>integrate("gA",0,1)
+0.746824132812
+% Catatan: Integral tentu dihitung numerik. Antiturunannya tidak dapat dinyatakan
+% dengan fungsi elementer; bentuknya melibatkan fungsi khusus erf.
+>xg=linspace(0,1,200); yg=gA(xg); plot2d([xg,1,0],[yg,0,0],>filled,style="/",fillcolor=red); plot2d("gA",0,1,>add,color=blue):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-129.png
+% 
+% ** B.2 Fungsi sin(x^2) 
+%% Soal: hitung integral sin(x^2) dari 0 sampai 1 dan gambar daerahnya. 
+%% latex: g_2(x)=\sin(x^2),\qquad \int_0^1\sin(x^2)\,dx.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-130.png
+% // latex: g_2(x)=\sin(x^2),\qquad \int_0^1\sin(x^2)\,dx.
+>function gB(x) := sin(x^2);
+>integrate("gB",0,1)
+0.310268301723
+% Catatan: Nilai integral diperoleh dengan integrasi numerik. Antiturunan fungsi ini
+% tidak dapat ditulis menggunakan fungsi elementer; integralnya berkaitan dengan
+% integral Fresnel.
+>xg2=linspace(0,1,200); yg2=gB(xg2); plot2d([xg2,1,0],[yg2,0,0],>filled,style="/",fillcolor=red); plot2d("gB",0,1,>add,color=blue):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-131.png
+% 
+% ** B.3 Fungsi sin(x)/x 
+%% Soal: hitung integral sin(x)/x dari 0.1 sampai pi dan gambar
+% daerahnya. 
+%% latex: g_3(x)=\frac{\sin x}{x},\qquad \int_{0.1}^{\pi}\frac{\sin x}{x}\,dx.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-132.png
+% // latex: g_3(x)=\frac{\sin x}{x},\qquad \int_{0.1}^{\pi}\frac{\sin x}{x}\,dx.
+>function gC(x) := sin(x)/x;
+>integrate("gC",0.1,pi)
+1.75199259087
+% Catatan: Batas bawah dipilih 0.1 agar perintah numerik tidak mengevaluasi bentuk
+% 0/0 di x=0. Antiturunan dinyatakan dengan fungsi khusus Si(x), bukan fungsi elementer.
+>xg3=linspace(0.1,pi,200); yg3=gC(xg3); plot2d([xg3,pi,0.1],[yg3,0,0],>filled,style="/",fillcolor=red); plot2d("gC",0.1,pi,>add,color=blue):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-133.png
+% 
+% ** C. Luas daerah di antara dua kurva 
+%% Soal: tentukan luas daerah yang dibatasi y=2x dan y=x^2. Kedua kurva
+% berpotongan di x=0 dan x=2. 
+%% latex: 2x=x^2\Rightarrow x=0,2,\qquad A=\int_0^2(2x-x^2)\,dx.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-134.png
+% // latex: 2x=x^2\Rightarrow x=0,2,\qquad A=\int_0^2(2x-x^2)\,dx.
+>function atas(x) := 2*x;
+>function bawah(x) := x^2;
+>&solve(2*u=u^2,u)
+
+                            [u = 0, u = 2]
+
+>&integrate(2*u-u^2,u,0,2)
+
+                                  4
+                                  -
+                                  3
+
+>function selisih(x) := atas(x)-bawah(x); integrate("selisih",0,2)
+% Catatan: Titik potongnya adalah (0,0) dan (2,4). Pada interval [0,2], garis y=2x
+% berada di atas parabola y=x^2. Luas daerah adalah 4/3 satuan luas.
+>xa2=linspace(0,2,201); xb2=2:-0.01:0; plot2d([xa2,xb2],[atas(xa2),bawah(xb2)],>filled,style="/",fillcolor=red); plot2d("atas",0,2,>add,color=blue); plot2d("bawah",0,2,>add,color=green):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-135.png
+% Catatan grafik: Poligon berwarna menunjukkan daerah tertutup di antara
+% kedua kurva.
+% 
+% ** D. Volume benda putar terhadap sumbu-x 
+%% Soal: daerah di bawah y=x dari x=0 sampai x=2 diputar mengelilingi
+% sumbu-x. Gunakan metode cakram. 
+%% latex: V=\pi\int_0^2(f(x))^2\,dx=\pi\int_0^2x^2\,dx.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-136.png
+% // latex: V=\pi\int_0^2(f(x))^2\,dx=\pi\int_0^2x^2\,dx.
+>function fV(x) := x;
+>&integrate(pi*u^2,u,0,2)
+
+                                 8 pi
+                                 ----
+                                  3
+
+>pi*integrate("fV(x)^2",0,2)
+8.37758040957
+% Catatan: Volume benda putar adalah 8pi/3 satuan volume. Jari-jari setiap cakram
+% pada posisi x adalah f(x)=x.
+>plot2d("fV",0,2):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-137.png
+% Catatan grafik 2D: Grafik y=x menjadi pembangkit permukaan putar.
+>plot3d("x","x*cos(y)","x*sin(y)",xmin=0,xmax=2,ymin=0,ymax=2*pi,scale=[2,2,2],n=80):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-138.png
+% Catatan grafik 3D: Permukaan menunjukkan hasil rotasi garis y=x
+% terhadap sumbu-x. Parameter x menentukan posisi sepanjang sumbu putar,
+% sedangkan y menentukan sudut putaran dari 0 sampai 2pi.
+% 
+% ** E. Panjang kurva y=f(x)
+%% Soal: tentukan panjang kurva y=x^(3/2) dari x=0 sampai x=1. 
+%% latex: S=\int_0^1\sqrt{1+(f'(x))^2}\,dx
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-139.png
+% // latex: S=\int_0^1\sqrt{1+(f'(x))^2}\,dx
+%% latex: f'(x)=\frac{3}{2}\sqrt{x},\qquad S=\int_0^1\sqrt{1+\frac94x}\,dx.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-140.png
+% // latex: f'(x)=\frac{3}{2}\sqrt{x},\qquad S=\int_0^1\sqrt{1+\frac94x}\,dx.
+>function fS(x) := x^(3/2);
+>function fpS(x) := 1.5*sqrt(x);
+>integrate("sqrt(1+fpS(x)^2)",0,1)
+1.43970987337
+% Catatan: EMT menghitung panjang kurva secara numerik. Rumus yang digunakan berasal
+% dari elemen panjang ds=sqrt(1+(dy/dx)^2) dx.
+>plot2d("fS",0,1):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-141.png
+% Catatan grafik: Kurva yang dihitung panjangnya adalah y=x^(3/2) pada
+% interval [0,1].
+% 
+% ** F. Panjang kurva parametrik Jika x=x(t) dan y=y(t), maka panjang
+% kurva dihitung dengan integral sqrt((x'(t))^2+(y'(t))^2) terhadap t. 
+%% Contoh: satu lengkungan sikloid dengan x=t-sin(t), y=1-cos(t),
+% 0<=t<=2pi. 
+%% latex: S=\int_0^{2\pi}\sqrt{(1-\cos t)^2+\sin^2t}\,dt=8.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-142.png
+% // latex: S=\int_0^{2\pi}\sqrt{(1-\cos t)^2+\sin^2t}\,dt=8.
+>function vx(t) := 1-cos(t);
+>function vy(t) := sin(t);
+>function speed(t) := sqrt(vx(t)^2+vy(t)^2);
+>integrate("speed",0,2*pi)
+8
+% Catatan: Panjang satu lengkungan sikloid berjari-jari 1 adalah 8. Rumus ini sama
+% dengan hasil perhitungan pada bagian perbaikan subbab Sikloid di atas.
+>tt=linspace(0,2*pi,300); plot2d(tt-sin(tt),1-cos(tt),square=1):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-143.png
+% Catatan grafik: Plot parametrik memperlihatkan satu lengkungan
+% sikloid.
+% 
+% ** G. Representasi kurva dan kurvatur Kurvatur menyatakan laju
+% perubahan arah garis singgung terhadap panjang busur. Rumus yang
+% digunakan harus disesuaikan dengan representasi kurva. Pada semua
+% bentuk, nilai kurvatur geometris adalah nilai mutlak dari kurvatur
+% bertanda. Catatan koreksi rumus polar: penyebut yang benar adalah
+% (r^2+(r')^2)^(3/2), bukan ((r')^2+(r')^2)^(3/2). 
+%% Rumus ini ditulis kembali di bagian latihan berikut.
+% 
+% ** G.1 Kurva elips Dipilih elips dengan a=2 dan b=1. 
+%% Elips bukan lingkaran maupun parabola. 
+%% a) Kartesius (cabang atas dan bawah): y=+/-sqrt(1-x^2/4), -2<=x<=2. 
+%% b) Kutub: r=2/sqrt(cos(theta)^2+4sin(theta)^2). 
+%% c) Parametrik: x=2cos(t), y=sin(t), 0<=t<=2pi. 
+%% d) Implisit: F(x,y)=x^2/4+y^2-1=0. 
+%% latex: \frac{x^2}{4}+y^2=1.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-144.png
+% // latex: \frac{x^2}{4}+y^2=1.
+% 
+% Kurvatur Kartesius: |y''|/(1+(y')^2)^(3/2). 
+%% Kurvatur polar: |r^2+2(r')^2-r r''|/(r^2+(r')^2)^(3/2). 
+%% Kurvatur parametrik: |x'y''-x''y'|/((x')^2+(y')^2)^(3/2). 
+%% Kurvatur implisit: |Fy^2 Fxx-2FxFyFxy+Fx^2 Fyy|/(Fx^2+Fy^2)^(3/2).
+% 
+% Bandingkan keempat cara pada titik puncak (0,1), yang bersesuaian
+% dengan x=0, t=pi/2, dan theta=pi/2. 
+%% Hasilnya harus 1/4.
+>yEl &= sqrt(1-x^2/4);
+>kElCart &= abs(diff(yEl,x,2))/(1+diff(yEl,x)^2)^(3/2);
+>&kElCart with [x=0]
+
+                                  1
+                                  -
+                                  4
+
+>rEl &= 2/sqrt(cos(th)^2+4*sin(th)^2);
+>kElPolar &= abs(rEl^2+2*diff(rEl,th)^2-rEl*diff(rEl,th,2))/(rEl^2+diff(rEl,th)^2)^(3/2);
+>&kElPolar with [th=pi/2]
+
+                                  1
+                                  -
+                                  4
+
+>xEl &= 2*cos(t); yElP &= sin(t);
+>kElPar &= abs(diff(xEl,t)*diff(yElP,t,2)-diff(xEl,t,2)*diff(yElP,t))/(diff(xEl,t)^2+diff(yElP,t)^2)^(3/2);
+>&kElPar with [t=pi/2]
+
+                                  1
+                                  -
+                                  4
+
+>FEl &= x^2/4+y^2-1;
+>FxEl &= diff(FEl,x); FyEl &= diff(FEl,y); FxxEl &= diff(FEl,x,2); FxyEl &= diff(diff(FEl,x),y); FyyEl &= diff(FEl,y,2);
+>kElImp &= abs(FyEl^2*FxxEl-2*FxEl*FyEl*FxyEl+FxEl^2*FyyEl)/(FxEl^2+FyEl^2)^(3/2);
+>&kElImp with [x=0,y=1]
+
+                                  1
+                                  -
+                                  4
+
+% Catatan: Keempat representasi menghasilkan kurvatur 1/4 pada titik
+% (0,1). Jadi jari-jari lingkaran oskulasi di titik tersebut adalah
+% R=1/k=4.
+% 
+% ** G.2 Kurva astroid Astroid dipilih sebagai kurva menarik selain
+% lingkaran dan parabola. Semua bentuk berikut berlaku pada kuadran
+% pertama untuk menghindari persoalan pangkat pecahan.
+%% a) Kartesius: y=(1-x^(2/3))^(3/2), 0<=x<=1.
+%% b) Kutub: r=1/(cos(theta)^(2/3)+sin(theta)^(2/3))^(3/2),
+% 0<=theta<=pi/2.
+%% c) Parametrik: x=cos^3(t), y=sin^3(t), 0<=t<=pi/2.
+%% d) Implisit: x^(2/3)+y^(2/3)-1=0 pada kuadran pertama.
+%% latex: x^{2/3}+y^{2/3}=1.
+% %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-145.png
+% // latex: x^{2/3}+y^{2/3}=1.
+% 
+% Bandingkan kurvatur pada titik t=pi/4, yaitu x=y=sqrt(2)/4 dan
+% theta=pi/4.
+%% Nilai kurvatur yang diharapkan adalah 2/3.
+>yAs &= (1-x^(2/3))^(3/2);
+>kAsCart &= abs(diff(yAs,x,2))/(1+diff(yAs,x)^2)^(3/2);
+>&kAsCart with [x=sqrt(2)/4]
+
+                                  2
+                                  -
+                                  3
+
+>rAs &= 1/(cos(th)^(2/3)+sin(th)^(2/3))^(3/2);
+>kAsPolar &= abs(rAs^2+2*diff(rAs,th)^2-rAs*diff(rAs,th,2))/(rAs^2+diff(rAs,th)^2)^(3/2);
+>&kAsPolar with [th=pi/4]
+
+                                  2
+                                  -
+                                  3
+
+>xAs &= cos(t)^3; yAsP &= sin(t)^3;
+>kAsPar &= abs(diff(xAs,t)*diff(yAsP,t,2)-diff(xAs,t,2)*diff(yAsP,t))/(diff(xAs,t)^2+diff(yAsP,t)^2)^(3/2);
+>&kAsPar with [t=pi/4]
+
+                                  2
+                                  -
+                                  3
+
+>FAs &= x^(2/3)+y^(2/3)-1;
+>FxAs &= diff(FAs,x); FyAs &= diff(FAs,y); FxxAs &= diff(FAs,x,2); FxyAs &= diff(diff(FAs,x),y); FyyAs &= diff(FAs,y,2);
+>kAsImp &= abs(FyAs^2*FxxAs-2*FxAs*FyAs*FxyAs+FxAs^2*FyyAs)/(FxAs^2+FyAs^2)^(3/2);
+>&kAsImp with [x=sqrt(2)/4,y=sqrt(2)/4]
+
+                                  2
+                                  -
+                                  3
+
+% Catatan: Keempat representasi astroid memberikan kurvatur 2/3 pada
+% titik yang bersesuaian. Jari-jari lingkaran oskulasinya adalah 3/2.
+% 
+% ** G.3 Grafik kurva, kurvatur, jari-jari kelengkungan, dan lingkaran
+% oskulasi Untuk elips, kurvatur parametriknya adalah
+% 2/(4sin^2(t)+cos^2(t))^(3/2). 
+%% Pada t=pi/2, titiknya (0,1), kurvaturnya 1/4, radiusnya 4, dan pusat
+% lingkaran oskulasi adalah (0,-3).
+>te=linspace(0,2*pi,300); xe=2*cos(te); ye=sin(te);
+>ke=2/(4*sin(te)^2+cos(te)^2)^(3/2); Re=1/ke;
+>figure(2,2); figure(1); plot2d(xe,ye,square=1); title("Elips asli");
+>
+>figure(2); plot2d(te,ke); title("Kurvatur elips terhadap t");
+>figure(3); plot2d(te,Re); title("Jari-jari kelengkungan elips");
+>figure(4); plot2d(xe,ye,square=1); plot2d(4*cos(te),-3+4*sin(te),>add,color=red); plot2d(0,1,>points,>add,color=blue); title("Elips dan lingkaran oskulasi di (0,1)"):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-146.png
+% Catatan: Pada gambar terakhir, lingkaran oskulasi menyinggung elips di (0,1)
+% dan memiliki pusat (0,-3) serta radius 4.
+% 
+% Untuk astroid, pada kuadran pertama kurvatur parametriknya adalah
+% k(t)=2/(3 sin(2t)); radius kelengkungan R(t)=1/k(t).
+% Pada t=pi/4 titiknya (sqrt(2)/4,sqrt(2)/4), radius 3/2, dan pusat oskulasi
+% (-sqrt(2)/2,-sqrt(2)/2).
+>ta=linspace(0.05,pi/2-0.05,250); xast=cos(ta)^3; yast=sin(ta)^3;
+>kast=2/(3*sin(2*ta)); Rast=1/kast;
+>figure(2,2); figure(1); plot2d(xast,yast,square=1); title("Astroid asli");
+>figure(2); plot2d(ta,kast); title("Kurvatur astroid terhadap t");
+>figure(3); plot2d(ta,Rast); title("Jari-jari kelengkungan astroid");
+>figure(4); plot2d(xast,yast,square=1); plot2d(-sqrt(2)/2+1.5*cos(ta),-sqrt(2)/2+1.5*sin(ta),>add,color=red); plot2d(sqrt(2)/4,sqrt(2)/4,>points,>add,color=blue); title("Astroid dan lingkaran oskulasi"):
+ %image% EMT4Kalkulus_Sikloid_sampai_akhir_LENGKAP-147.png
+>
+% Catatan: Lingkaran merah merupakan lingkaran oskulasi di titik pada t=pi/4.
+% Pusatnya (-sqrt(2)/2,-sqrt(2)/2) dan jari-jarinya 3/2.
+% 
+% ** H. Kesimpulan latihan
+% Lima fungsi pertama mempunyai antiturunan elementer dan integral tentunya dapat
+% dihitung dengan teorema dasar kalkulus. Tiga fungsi pada bagian B tidak mempunyai
+% antiturunan elementer, tetapi integral tentunya tetap dapat dihitung secara numerik.
+% Integral tentu juga dapat digunakan untuk menghitung luas daerah, volume benda putar,
+% dan panjang kurva. Kurvatur dapat dihitung melalui representasi Kartesius, polar,
+% parametrik, maupun implisit; pada titik yang sama, hasilnya harus sama.
+% 
+% ** Catatan penggunaan sumber dan pemeriksaan
+% Sintaks integrasi simbolik &integrate, integrasi numerik integrate, pengisian daerah
+% plot2d dengan >filled, dan permukaan parametrik plot3d mengikuti dokumentasi resmi EMT.
+% Beberapa fungsi khusus dan rumus kurvatur merupakan teori Kalkulus standar.
+% Perintah harus dijalankan berurutan dalam sesi EMT yang bersih. Jika notebook lama
+% sudah pernah dijalankan dan variabel simbolik tertimpa, mulai ulang EMT lalu buka file.
